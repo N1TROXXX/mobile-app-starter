@@ -72,7 +72,7 @@ export function Page({ title, eyebrow, actions, children, tab = true }: { title?
         <View className="mb-inset flex-row items-end gap-item">
           <View className="flex-1">
             {eyebrow ? <Muted className="text-[13px] uppercase tracking-widest">{eyebrow}</Muted> : null}
-            <Display size={34}>{title}</Display>
+            <Display size={28} numberOfLines={2} adjustsFontSizeToFit>{title}</Display>
           </View>
           <View className="flex-row gap-stack pb-1">{actions}</View>
         </View>
@@ -104,7 +104,7 @@ export function Sheet({ children, className }: { children: ReactNode; className?
   return (
     <View
       className={cn("overflow-hidden rounded-card bg-card", className)}
-      style={{ borderWidth: 1, borderColor: c.border, shadowColor: "#26302b", shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 1 }}
+      style={{ borderWidth: 1, borderColor: c.border, shadowColor: c.foreground, shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 1 }}
     >
       {children}
     </View>
@@ -185,7 +185,7 @@ export function Check({ checked, onPress, label }: { checked: boolean; onPress: 
         onPress();
       }}
       hitSlop={8}
-      className="min-h-[44px] min-w-[36px] items-start justify-center active:opacity-60"
+      className="min-h-[44px] min-w-[44px] items-start justify-center active:opacity-60"
     >
       <View
         className={cn("h-[26px] w-[26px] items-center justify-center rounded-full", checked ? "bg-primary" : "bg-transparent")}

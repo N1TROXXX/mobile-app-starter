@@ -24,6 +24,7 @@ import { View } from "react-native";
 import { Empty, Skeleton } from "../components/app";
 import { AuthScreen } from "../components/auth-screen";
 import { LovableApiGate } from "../components/lovable-api-gate";
+import { ReminderSchedules } from "../components/reminders";
 import { StoreProvider, useStore } from "../lib/store";
 import { useThemeColors } from "../lib/theme";
 
@@ -82,6 +83,8 @@ function Household() {
   }
   const pushed = { headerShown: true, headerBackTitle: t("home"), headerShadowVisible: false, headerTintColor: c.primary, headerTitleStyle: { color: c.foreground }, headerStyle: { backgroundColor: c.background } };
   return (
+    <>
+    <ReminderSchedules />
     <Stack screenOptions={{ headerShown: false, ...platformStackOptions, contentStyle: { backgroundColor: c.background } }}>
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="family" options={{ ...pushed, title: t("family") }} />
@@ -92,6 +95,7 @@ function Household() {
       <Stack.Screen name="money/categories" options={{ ...pushed, title: t("categories"), headerBackTitle: t("money") }} />
       <Stack.Screen name="money/import" options={{ ...pushed, title: t("importCsv"), headerBackTitle: t("money") }} />
     </Stack>
+    </>
   );
 }
 

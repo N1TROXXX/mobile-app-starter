@@ -23,8 +23,12 @@ export default function ImportExport() {
       category: (id) => { const k = snap.categories.find((x) => x.id === id); return k ? categoryName(t, k) : ""; },
       account: (id) => snap.accounts.find((a) => a.id === id)?.name ?? "",
     });
-    await shareText(`ourhome-${today}.csv`, csv);
-    toast.show({ message: t("exported") });
+    try {
+      await shareText(`ourhome-${today}.csv`, csv);
+      toast.show({ message: t("exported") });
+    } catch {
+      toast.show({ message: t("pickerMissing") });
+    }
   };
   const choose = async () => {
     try {
@@ -41,8 +45,8 @@ export default function ImportExport() {
     const rows = parsed.rows.map((r) => {
       const from = accountId(r.account);
       const to = accountId(r.toAccount);
-      // A transfer needs both of its accounts; without them it would vanish from every balance.
-      const type = r.type === "transfer" && (!from || !to) ? ("expense" as const) : r.type;
+      // Keep transfers as transfers. Missing accounts must be supplied rather than silently turning them into spending.
+      const type = r.type;
       return { type, amountMinor: r.amountMinor, occurredOn: r.occurredOn, title: r.title, categoryId: type === "transfer" ? null : categoryId(r.category, type), accountId: from, toAccountId: type === "transfer" ? to : null, scope: r.scope, ownerUserId: r.scope === "personal" ? snap.me : null };
     });
     setBusy(true);

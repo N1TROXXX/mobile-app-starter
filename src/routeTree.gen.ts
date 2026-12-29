@@ -10,7 +10,16 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CalendarRouteImport } from './routes/calendar'
+import { Route as DocumentsRouteImport } from './routes/documents'
+import { Route as FamilyRouteImport } from './routes/family'
+import { Route as MoneyRouteImport } from './routes/money'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ShoppingRouteImport } from './routes/shopping'
+import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as ApiPublicAccountsRouteImport } from './routes/api/public/accounts'
+import { Route as ApiPublicAppLinksRouteImport } from './routes/api/public/app-links'
 import { Route as ApiPublicBillsRouteImport } from './routes/api/public/bills'
 import { Route as ApiPublicBillsPayRouteImport } from './routes/api/public/bills-pay'
 import { Route as ApiPublicCategoriesRouteImport } from './routes/api/public/categories'
@@ -39,9 +48,54 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalendarRoute = CalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentsRoute = DocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FamilyRoute = FamilyRouteImport.update({
+  id: '/family',
+  path: '/family',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MoneyRoute = MoneyRouteImport.update({
+  id: '/money',
+  path: '/money',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShoppingRoute = ShoppingRouteImport.update({
+  id: '/shopping',
+  path: '/shopping',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasksRoute = TasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAccountsRoute = ApiPublicAccountsRouteImport.update({
   id: '/api/public/accounts',
   path: '/api/public/accounts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAppLinksRoute = ApiPublicAppLinksRouteImport.update({
+  id: '/api/public/app-links',
+  path: '/api/public/app-links',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicBillsRoute = ApiPublicBillsRouteImport.update({
@@ -159,7 +213,16 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/calendar': typeof CalendarRoute
+  '/documents': typeof DocumentsRoute
+  '/family': typeof FamilyRoute
+  '/money': typeof MoneyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/settings': typeof SettingsRoute
+  '/shopping': typeof ShoppingRoute
+  '/tasks': typeof TasksRoute
   '/api/public/accounts': typeof ApiPublicAccountsRoute
+  '/api/public/app-links': typeof ApiPublicAppLinksRoute
   '/api/public/bills': typeof ApiPublicBillsRoute
   '/api/public/bills-pay': typeof ApiPublicBillsPayRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
@@ -185,7 +248,16 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/calendar': typeof CalendarRoute
+  '/documents': typeof DocumentsRoute
+  '/family': typeof FamilyRoute
+  '/money': typeof MoneyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/settings': typeof SettingsRoute
+  '/shopping': typeof ShoppingRoute
+  '/tasks': typeof TasksRoute
   '/api/public/accounts': typeof ApiPublicAccountsRoute
+  '/api/public/app-links': typeof ApiPublicAppLinksRoute
   '/api/public/bills': typeof ApiPublicBillsRoute
   '/api/public/bills-pay': typeof ApiPublicBillsPayRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
@@ -212,7 +284,16 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/calendar': typeof CalendarRoute
+  '/documents': typeof DocumentsRoute
+  '/family': typeof FamilyRoute
+  '/money': typeof MoneyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/settings': typeof SettingsRoute
+  '/shopping': typeof ShoppingRoute
+  '/tasks': typeof TasksRoute
   '/api/public/accounts': typeof ApiPublicAccountsRoute
+  '/api/public/app-links': typeof ApiPublicAppLinksRoute
   '/api/public/bills': typeof ApiPublicBillsRoute
   '/api/public/bills-pay': typeof ApiPublicBillsPayRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
@@ -240,7 +321,16 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/calendar'
+    | '/documents'
+    | '/family'
+    | '/money'
+    | '/reset-password'
+    | '/settings'
+    | '/shopping'
+    | '/tasks'
     | '/api/public/accounts'
+    | '/api/public/app-links'
     | '/api/public/bills'
     | '/api/public/bills-pay'
     | '/api/public/categories'
@@ -266,7 +356,16 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/calendar'
+    | '/documents'
+    | '/family'
+    | '/money'
+    | '/reset-password'
+    | '/settings'
+    | '/shopping'
+    | '/tasks'
     | '/api/public/accounts'
+    | '/api/public/app-links'
     | '/api/public/bills'
     | '/api/public/bills-pay'
     | '/api/public/categories'
@@ -292,7 +391,16 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/calendar'
+    | '/documents'
+    | '/family'
+    | '/money'
+    | '/reset-password'
+    | '/settings'
+    | '/shopping'
+    | '/tasks'
     | '/api/public/accounts'
+    | '/api/public/app-links'
     | '/api/public/bills'
     | '/api/public/bills-pay'
     | '/api/public/categories'
@@ -319,7 +427,16 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CalendarRoute: typeof CalendarRoute
+  DocumentsRoute: typeof DocumentsRoute
+  FamilyRoute: typeof FamilyRoute
+  MoneyRoute: typeof MoneyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SettingsRoute: typeof SettingsRoute
+  ShoppingRoute: typeof ShoppingRoute
+  TasksRoute: typeof TasksRoute
   ApiPublicAccountsRoute: typeof ApiPublicAccountsRoute
+  ApiPublicAppLinksRoute: typeof ApiPublicAppLinksRoute
   ApiPublicBillsRoute: typeof ApiPublicBillsRoute
   ApiPublicBillsPayRoute: typeof ApiPublicBillsPayRoute
   ApiPublicCategoriesRoute: typeof ApiPublicCategoriesRoute
@@ -353,11 +470,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calendar': {
+      id: '/calendar'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof CalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documents': {
+      id: '/documents'
+      path: '/documents'
+      fullPath: '/documents'
+      preLoaderRoute: typeof DocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/family': {
+      id: '/family'
+      path: '/family'
+      fullPath: '/family'
+      preLoaderRoute: typeof FamilyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/money': {
+      id: '/money'
+      path: '/money'
+      fullPath: '/money'
+      preLoaderRoute: typeof MoneyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shopping': {
+      id: '/shopping'
+      path: '/shopping'
+      fullPath: '/shopping'
+      preLoaderRoute: typeof ShoppingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tasks': {
+      id: '/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof TasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/accounts': {
       id: '/api/public/accounts'
       path: '/api/public/accounts'
       fullPath: '/api/public/accounts'
       preLoaderRoute: typeof ApiPublicAccountsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/app-links': {
+      id: '/api/public/app-links'
+      path: '/api/public/app-links'
+      fullPath: '/api/public/app-links'
+      preLoaderRoute: typeof ApiPublicAppLinksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/bills': {
@@ -519,7 +699,16 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CalendarRoute: CalendarRoute,
+  DocumentsRoute: DocumentsRoute,
+  FamilyRoute: FamilyRoute,
+  MoneyRoute: MoneyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SettingsRoute: SettingsRoute,
+  ShoppingRoute: ShoppingRoute,
+  TasksRoute: TasksRoute,
   ApiPublicAccountsRoute: ApiPublicAccountsRoute,
+  ApiPublicAppLinksRoute: ApiPublicAppLinksRoute,
   ApiPublicBillsRoute: ApiPublicBillsRoute,
   ApiPublicBillsPayRoute: ApiPublicBillsPayRoute,
   ApiPublicCategoriesRoute: ApiPublicCategoriesRoute,

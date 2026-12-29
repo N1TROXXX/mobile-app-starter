@@ -81,7 +81,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     try {
       const now = today();
       setDay(now);
-      const [nextSnap, nextTxs] = await Promise.all([getSnapshot(), listTransactions({ from: "2000-01-01", today: now })]);
+      const nextTxs = await listTransactions({ from: "1900-01-01", today: now });
+      const nextSnap = await getSnapshot();
       // Repeating rules may just have created bills; read them with the same answer.
       setSnap(nextSnap);
       setTxs(nextTxs.transactions);

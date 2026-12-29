@@ -47,6 +47,19 @@ export type Database = {
           },
         ]
       }
+      authorized_adults: {
+        Row: {
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          email: string
+        }
+        Update: {
+          email?: string
+        }
+        Relationships: []
+      }
       bills: {
         Row: {
           account_id: string | null
@@ -759,6 +772,7 @@ export type Database = {
           household_id: string
           id: string
           kind: string
+          next_task_id: string | null
           notes: string
           priority: string
           recurrence: string
@@ -773,6 +787,7 @@ export type Database = {
           household_id?: string
           id?: string
           kind?: string
+          next_task_id?: string | null
           notes?: string
           priority?: string
           recurrence?: string
@@ -786,6 +801,7 @@ export type Database = {
           household_id?: string
           id?: string
           kind?: string
+          next_task_id?: string | null
           notes?: string
           priority?: string
           recurrence?: string
@@ -797,6 +813,13 @@ export type Database = {
             columns: ["household_id"]
             isOneToOne: false
             referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tasks_next_task_id_fkey"
+            columns: ["next_task_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
             referencedColumns: ["id"]
           },
         ]
@@ -894,12 +917,57 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      complete_task: {
+        Args: { p_done: boolean; p_id: string; p_today: string }
+        Returns: {
+          assignee_user_id: string | null
+          created_at: string
+          done_at: string | null
+          due_on: string | null
+          household_id: string
+          id: string
+          kind: string
+          next_task_id: string | null
+          notes: string
+          priority: string
+          recurrence: string
+          title: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "tasks"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       current_household_id: {
         Args: Record<PropertyKey, never>
         Returns: string
       }
       materialize_recurring: { Args: { p_today: string }; Returns: number }
       my_household_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
+      pay_bill: {
+        Args: { p_id: string; p_paid_on: string }
+        Returns: {
+          account_id: string | null
+          amount_minor: number
+          category_id: string | null
+          created_at: string
+          due_on: string
+          household_id: string
+          id: string
+          name: string
+          paid_on: string | null
+          recurring_id: string | null
+          transaction_id: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "bills"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       [_ in never]: never

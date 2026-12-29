@@ -2,6 +2,7 @@
 export type Lang = "en" | "sv" | "ka";
 
 const en = {
+  reminders: "Reminders", remindersBody: "Get a quiet reminder for bills and tasks due today, and 30 minutes before calendar events. Private details stay hidden on the lock screen.", remindersOn: "Reminders are on", enableReminders: "Enable reminders", continue: "Continue",
   // navigation
   home: "Home", money: "Money", shopping: "Shopping", calendar: "Calendar", tasks: "Tasks", family: "Family", documents: "Documents", settings: "Settings",
   // common
@@ -74,6 +75,7 @@ export type Key = keyof typeof en;
 type Dict = Record<Key, string>;
 
 const sv: Dict = {
+  reminders: "Påminnelser", remindersBody: "Få en diskret påminnelse om dagens räkningar och sysslor, och 30 minuter före kalenderhändelser. Privata detaljer döljs på låsskärmen.", remindersOn: "Påminnelser är på", enableReminders: "Slå på påminnelser", continue: "Fortsätt",
   home: "Hem", money: "Ekonomi", shopping: "Inköp", calendar: "Kalender", tasks: "Sysslor", family: "Familj", documents: "Dokument", settings: "Inställningar",
   save: "Spara", cancel: "Avbryt", delete: "Ta bort", edit: "Ändra", add: "Lägg till", done: "Klar", undo: "Ångra", retry: "Försök igen", close: "Stäng", search: "Sök",
   all: "Alla", none: "Ingen", today: "Idag", tomorrow: "Imorgon", yesterday: "Igår", optional: "valfritt", name: "Namn", title: "Rubrik", notes: "Anteckningar",
@@ -130,6 +132,7 @@ const sv: Dict = {
 };
 
 const ka: Dict = {
+  reminders: "შეხსენებები", remindersBody: "მიიღეთ შეხსენება დღევანდელ ქვითრებსა და საქმეებზე და ღონისძიებამდე 30 წუთით ადრე. პირადი დეტალები დაბლოკილ ეკრანზე დამალულია.", remindersOn: "შეხსენებები ჩართულია", enableReminders: "შეხსენებების ჩართვა", continue: "გაგრძელება",
   home: "მთავარი", money: "ფინანსები", shopping: "საყიდლები", calendar: "კალენდარი", tasks: "საქმეები", family: "ოჯახი", documents: "დოკუმენტები", settings: "პარამეტრები",
   save: "შენახვა", cancel: "გაუქმება", delete: "წაშლა", edit: "შეცვლა", add: "დამატება", done: "მზადაა", undo: "დაბრუნება", retry: "თავიდან ცდა", close: "დახურვა", search: "ძიება",
   all: "ყველა", none: "არცერთი", today: "დღეს", tomorrow: "ხვალ", yesterday: "გუშინ", optional: "არასავალდებულო", name: "სახელი", title: "სათაური", notes: "ჩანაწერები",
@@ -209,9 +212,13 @@ const utc = (day: string) => {
   const [y = 1970, m = 1, d = 1] = day.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, d));
 };
-export const formatDay = (lang: Lang, day: string) => formatter(lang, "day", { day: "numeric", month: "short" }).format(utc(day));
-export const formatDayLong = (lang: Lang, day: string) => formatter(lang, "long", { weekday: "long", day: "numeric", month: "long" }).format(utc(day));
-export const formatFull = (lang: Lang, day: string) => formatter(lang, "full", { day: "numeric", month: "long", year: "numeric" }).format(utc(day));
-export const formatMonth = (lang: Lang, month: string) => formatter(lang, "month", { month: "long", year: "numeric" }).format(utc(`${month}-01`));
-export const formatMonthShort = (lang: Lang, month: string) => formatter(lang, "monthShort", { month: "short" }).format(utc(`${month}-01`));
-export const formatWeekday = (lang: Lang, day: string) => formatter(lang, "weekday", { weekday: "short" }).format(utc(day));
+const kaMonths = ["იანვარი","თებერვალი","მარტი","აპრილი","მაისი","ივნისი","ივლისი","აგვისტო","სექტემბერი","ოქტომბერი","ნოემბერი","დეკემბერი"];
+const kaShort = ["იან","თებ","მარ","აპრ","მაი","ივნ","ივლ","აგვ","სექ","ოქტ","ნოე","დეკ"];
+const kaDays = ["კვირა","ორშაბათი","სამშაბათი","ოთხშაბათი","ხუთშაბათი","პარასკევი","შაბათი"];
+const kaMonth = (day: string, short = false) => (short ? kaShort : kaMonths)[Number(day.slice(5, 7)) - 1] ?? "";
+export const formatDay = (lang: Lang, day: string) => lang === "ka" ? `${Number(day.slice(8))} ${kaMonth(day, true)}` : formatter(lang, "day", { day: "numeric", month: "short" }).format(utc(day));
+export const formatDayLong = (lang: Lang, day: string) => lang === "ka" ? `${kaDays[utc(day).getUTCDay()]}, ${Number(day.slice(8))} ${kaMonth(day)}` : formatter(lang, "long", { weekday: "long", day: "numeric", month: "long" }).format(utc(day));
+export const formatFull = (lang: Lang, day: string) => lang === "ka" ? `${Number(day.slice(8))} ${kaMonth(day)} ${day.slice(0,4)}` : formatter(lang, "full", { day: "numeric", month: "long", year: "numeric" }).format(utc(day));
+export const formatMonth = (lang: Lang, month: string) => lang === "ka" ? `${kaMonth(month+"-01")} ${month.slice(0,4)}` : formatter(lang, "month", { month: "long", year: "numeric" }).format(utc(`${month}-01`));
+export const formatMonthShort = (lang: Lang, month: string) => lang === "ka" ? kaMonth(month+"-01", true) : formatter(lang, "monthShort", { month: "short" }).format(utc(`${month}-01`));
+export const formatWeekday = (lang: Lang, day: string) => lang === "ka" ? (kaDays[utc(day).getUTCDay()] ?? "").slice(0,3) : formatter(lang, "weekday", { weekday: "short" }).format(utc(day));

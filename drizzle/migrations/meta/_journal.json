@@ -15,6 +15,27 @@
       "when": 1798577010175,
       "tag": "0001_documents_storage_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798579016948,
+      "tag": "0002_household_security_and_atomic_actions",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798579787389,
+      "tag": "0003_financial_consistency",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798579827851,
+      "tag": "0004_bill_delete_order",
+      "breakpoints": true
     }
   ]
 }

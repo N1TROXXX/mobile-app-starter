@@ -1,11 +1,15 @@
 // Sharing text out of the app and picking a file. The browser versions are in files.web.ts.
 import { requireOptionalNativeModule } from "expo";
-import { Share } from "react-native";
+import { File, Paths } from "expo-file-system";
 
 export type PickedFile = { uri: string; name: string; mimeType: string; size: number };
 
 export async function shareText(fileName: string, text: string): Promise<void> {
-  await Share.share({ title: fileName, message: text });
+  if (!requireOptionalNativeModule("ExpoSharing")) throw new Error("The app is still updating its sharing capability");
+  const sharing = require("expo-sharing") as typeof import("expo-sharing");
+  const file = new File(Paths.cache, fileName);
+  file.write(text);
+  await sharing.shareAsync(file.uri, { mimeType: "text/csv", UTI: "public.comma-separated-values-text", dialogTitle: fileName });
 }
 
 // False until the phone has the app version that includes the file chooser.

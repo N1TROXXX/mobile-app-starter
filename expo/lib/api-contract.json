@@ -2383,6 +2383,31 @@
       }
     },
     {
+      "name": "getAppLinks",
+      "method": "GET",
+      "path": "/api/public/app-links",
+      "file": "src/routes/api/public/app-links.ts",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "resetPasswordUrl": {
+            "type": "string"
+          },
+          "homeUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resetPasswordUrl",
+          "homeUrl"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getDocumentLink",
       "method": "GET",
       "path": "/api/public/documents",
@@ -5843,10 +5868,10 @@
     "src/lib/api-auth.server.ts": "sha256:c12e6943f3a7e396340aff50f630e1f78ec789352ce58ed69c778f0b11e953cc",
     "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
     "src/lib/api-schemas/ourhome.ts": "sha256:e31569d55588ca29f258ad7ddfa81587c4957ee4c75fd39d7bfcf58d8639a0d8",
-    "src/lib/dates.ts": "sha256:03fa142a943b351cef392523e001887561e6fec6fff9000d4d77158b4e16ed06",
     "src/lib/supabase-auth-api.server.ts": "sha256:ef4eb2aba0cab401a98c3f07bc1e8b3a748971547d926c8e2f48db452efbd640",
     "src/routes/api/public/accounts.ts": "sha256:4f5be2bf383c0a2166980fe7ae4968575c787c0a582801538e6cbf8bc826770d",
-    "src/routes/api/public/bills-pay.ts": "sha256:718162bf84791d991f5965b56a56c19a721a3780330f50af53b00c0211b313a8",
+    "src/routes/api/public/app-links.ts": "sha256:49ae858067fc269d05ac3f0de0f472a8042c516ba4f00f43f5c3cbe64c7141d6",
+    "src/routes/api/public/bills-pay.ts": "sha256:665ed5e0f35ae161d33da4d24c467da0f78b3007ce7233ef6e77e8ff1f96afd9",
     "src/routes/api/public/bills.ts": "sha256:942bc3472ff1922c2c854d6c5b39873fefd82395b9d65ae4b5260bdbe182ae2d",
     "src/routes/api/public/categories.ts": "sha256:afc54c2a39b5974af00649c6721860f01ef2cd31bbf13cc82519c9f63b41fd09",
     "src/routes/api/public/documents-upload.ts": "sha256:5dbb8a5df7acaab6d1f0ba9ecdc6a560d702f648b3d4a90ee8a2f4eef347417c",
@@ -5863,9 +5888,9 @@
     "src/routes/api/public/shopping-clear.ts": "sha256:31aba6e55e9f1266e6d644ca23356e6e6d20876150a67466c6307a8d1b57b16d",
     "src/routes/api/public/shopping-items.ts": "sha256:22fea0074c864f7cb5226b8fcb6bc28b5f1ef2cc11e10b0ba28079f9c6f356f8",
     "src/routes/api/public/shopping-lists.ts": "sha256:35b5d20614dbbb4f9b1a52d06a350c276a3dfa590e0b24a4fec56f40f008f4b7",
-    "src/routes/api/public/tasks-done.ts": "sha256:b62e9f33ca320afdce6fb6426ab226d8883ffe46fc05b6533a8fbac8f99c39d7",
+    "src/routes/api/public/tasks-done.ts": "sha256:263ee2194b382a9d35868c864c4f8cfcac22b302a58d7f05899333e4af93becb",
     "src/routes/api/public/tasks.ts": "sha256:2958dedfb290a4a62d6cd98da4237fd0cf0d64a37aa22130e266b500e20046ee",
-    "src/routes/api/public/transactions-list.ts": "sha256:fd01aeeb9a605c2212e007e757deb56925107d10b81dead64fa25b52c65972d8",
+    "src/routes/api/public/transactions-list.ts": "sha256:5ab4d937b86f6b5dd2eeeb906ebf371ffddc5ac3194a15c648445fbf7bc12422",
     "src/routes/api/public/transactions.ts": "sha256:2e7363e69a09ccbc2ec3297a8cb7220d9b7d8d2626c5db1ea0415b47951c61b9",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
     "src/start.ts": "sha256:f3679c32558fb8ae503ed1d14393d10d7b8f13124769fe6cd00a862a18414679"

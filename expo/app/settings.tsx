@@ -1,6 +1,6 @@
 import Constants from "expo-constants";
 import { useState } from "react";
-import { View } from "react-native";
+import { Modal, Platform, View } from "react-native";
 
 import { Chip, Icon, Muted, Page, PrimaryButton, Row, Section, Sheet } from "@/components/app";
 import { useForm } from "@/components/form";
@@ -9,6 +9,7 @@ import { createInvite, deleteInvite, deleteMyAccount, updateHousehold, updatePro
 import { type Lang, languageNames } from "@/lib/i18n";
 import { useHome } from "@/lib/store";
 import { signOut } from "@/lib/supabase-auth";
+import { askNotificationPermission, useNotificationPermission } from "@/lib/os/notifications";
 import { useThemeColors } from "@/lib/theme";
 
 export default function Settings() {
@@ -17,6 +18,8 @@ export default function Settings() {
   const form = useForm();
   const toast = useToast();
   const [confirming, setConfirming] = useState(false);
+  const [primer, setPrimer] = useState(false);
+  const { state: notificationPermission } = useNotificationPermission();
   const [busy, setBusy] = useState(false);
   const me = snap.members.find((m) => m.userId === snap.me);
   const full = snap.members.length + snap.invites.length >= 2;
@@ -71,6 +74,12 @@ export default function Settings() {
           </Sheet>
         </Section>
 
+        {Platform.OS !== "web" ? (
+          <Section title={t("reminders")}>
+            <Muted className="mb-item">{t("remindersBody")}</Muted>
+            <PrimaryButton tone="quiet" label={notificationPermission === "granted" || notificationPermission === "provisional" ? t("remindersOn") : t("enableReminders")} onPress={() => setPrimer(true)} />
+          </Section>
+        ) : null}
         <Section title={t("privacy")}>
           <Muted>{t("privacyBody")}</Muted>
         </Section>
@@ -107,6 +116,15 @@ export default function Settings() {
           <Muted className="text-center text-[13px]">OurHome · {t("version")} {Constants.expoConfig?.version ?? "1.0.0"}</Muted>
         </View>
       </Page>
+      <Modal visible={primer} transparent animationType="slide" onRequestClose={() => setPrimer(false)}>
+        <View className="flex-1 justify-end bg-foreground/30">
+          <View className="gap-inset rounded-t-hero bg-card px-margin pb-pause pt-group">
+            <Muted className="text-[22px] text-foreground">{t("reminders")}</Muted>
+            <Muted>{t("remindersBody")}</Muted>
+            <PrimaryButton label={t("continue")} onPress={async () => { setPrimer(false); await askNotificationPermission(); }} />
+          </View>
+        </View>
+      </Modal>
       {form.element}
     </>
   );

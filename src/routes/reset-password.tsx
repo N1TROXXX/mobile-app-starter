@@ -1,0 +1,8 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect,useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { useHousehold } from "@/lib/household/store";
+export const Route=createFileRoute("/reset-password")({head:()=>({meta:[{title:"Reset password · OurHome"},{name:"description",content:"Reset your OurHome password."},{property:"og:title",content:"OurHome"},{property:"og:description",content:"Reset password"},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}]}),component:Reset});
+function Reset(){const {t}=useHousehold();const [password,setPassword]=useState(""),[message,setMessage]=useState(""),[recovery,setRecovery]=useState(false);useEffect(()=>{setRecovery(window.location.hash.includes("type=recovery"));const {data}=supabase.auth.onAuthStateChange(e=>{if(e==="PASSWORD_RECOVERY")setRecovery(true);});return()=>data.subscription.unsubscribe();},[]);return <main className="flex min-h-screen items-center justify-center p-6"><form className="w-full max-w-sm space-y-4" onSubmit={async e=>{e.preventDefault();if(!recovery)return;if(password.length<8)return setMessage(t("passwordShort"));const {error}=await supabase.auth.updateUser({password});setMessage(t(error?"saveFailed":"saved"));}}><h1 className="font-display text-3xl">OurHome</h1><Input type="password" aria-label={t("password")} placeholder={t("password")} value={password} onChange={e=>setPassword(e.target.value)}/><Button disabled={!recovery} className="w-full">{t("save")}</Button>{message?<p>{message}</p>:null}{!recovery?<p className="text-sm text-muted-foreground">{t("resetSent")}</p>:null}</form></main>;}

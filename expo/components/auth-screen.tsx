@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { type Lang, languageNames } from "@/lib/i18n";
 import { readable } from "@/lib/layout";
 import { useStore } from "@/lib/store";
+import { getAppLinks } from "@/lib/api.gen";
 import { signIn } from "@/lib/supabase-auth";
 import { useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -37,7 +38,8 @@ export function AuthScreen() {
       if (mode === "signIn") {
         await signIn(address, password);
       } else {
-        const { data, error } = await supabase.auth.signUp({ email: address, password, options: { data: { display_name: name.trim(), language: lang } } });
+        const links = await getAppLinks();
+        const { data, error } = await supabase.auth.signUp({ email: address, password, options: { emailRedirectTo: links.homeUrl, data: { display_name: name.trim(), language: lang } } });
         if (error) throw error;
         if (!data.session) setMode("sent");
       }
@@ -56,9 +58,14 @@ export function AuthScreen() {
     const address = email.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return setMessage({ text: t("enterEmailFirst") });
     setBusy(true);
-    const { error } = await supabase.auth.resetPasswordForEmail(address);
+    try {
+      const links = await getAppLinks();
+      const { error } = await supabase.auth.resetPasswordForEmail(address, { redirectTo: links.resetPasswordUrl });
+      setMessage(error ? { text: t("signInFailed") } : { text: t("resetSent"), good: true });
+    } catch {
+      setMessage({ text: t("signInFailed") });
+    }
     setBusy(false);
-    setMessage(error ? { text: t("signInFailed") } : { text: t("resetSent"), good: true });
   };
 
   return (

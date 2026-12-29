@@ -29,9 +29,8 @@ export const Route = createFileRoute("/api/public/transactions-list")({
               .range(offset, offset + PAGE - 1);
             if (error) throw error;
             rows.push(...data);
-            if (data.length === 0 || rows.length >= 20000) break;
+            if (data.length === 0) break;
             offset += data.length;
-            if (data.length < PAGE) break;
           }
           return { transactions: rows.map((r) => camel<z.input<typeof Transaction>>(r)) };
         },

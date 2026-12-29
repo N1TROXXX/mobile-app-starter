@@ -506,6 +506,14 @@ export function deleteTransaction(input: DeleteTransactionInput): Promise<Delete
   return api.delete<DeleteTransactionOutput>(`/api/public/transactions` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteTransactionOutput);
 }
 
+export interface GetAppLinksOutput {
+  resetPasswordUrl: string;
+  homeUrl: string;
+}
+export function getAppLinks(): Promise<GetAppLinksOutput> {
+  return api.get<GetAppLinksOutput>(`/api/public/app-links`);
+}
+
 export interface GetDocumentLinkInput {
   id: string;
 }

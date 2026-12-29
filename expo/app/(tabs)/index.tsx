@@ -43,8 +43,8 @@ export default function Home() {
   return (
     <>
       <Page
-        eyebrow={formatDayLong(lang, today)}
-        title={me?.displayName ? `${greeting}, ${me.displayName}` : greeting}
+        eyebrow={`${greeting} · ${formatDay(lang, today)}`}
+        title={me?.displayName ? me.displayName : greeting}
         actions={<IconButton name="gearshape" label={t("settings")} onPress={() => router.push("/settings")} />}
       >
         <Pressable accessibilityRole="button" accessibilityLabel={`${t("leftThisMonth")} ${formatSEK(month.balance)}`} onPress={() => router.push("/money")} className="mt-stack active:opacity-70">

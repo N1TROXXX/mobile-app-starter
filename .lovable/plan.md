@@ -15,7 +15,7 @@ Preserve iPhone/Android and computer apps; add installable browser support. No p
 - Calendar policies currently expose personal events to both members; owner-only privacy needs stronger rules.
 - Documents are private with 20 MB limits and five-minute links but no bucket MIME allowlist.
 - A browser manifest exists; no offline service worker or shopping queue exists. Native household state is in memory.
-- Recipes/dictionary/planner/letters/links/widgets are new modules. Earlier basic checks do not establish their security or offline/push behavior.
+- Recipes/dictionary/planner/letters/links/widgets are new modules. Redesign checks remain.
 
 ## Phase 1 — product direction, navigation and Home
 
@@ -62,7 +62,7 @@ Gate: valid/invalid/duplicate imports, attribution, translation fallback and 500
 
 Accurate serving scaling handles canonical units, sensible rounding and non-scalable ingredients. Merge only compatible units.
 
-Cooking: resumable steps/ingredients, independent persisted timestamp timers with pause/resume/reset/cancel/alerts, supported wake lock with fallback and history/rating/notes/photo. No universal background-alert guarantee.
+Cooking: resumable steps/ingredients, independent persisted timestamp timers with pause/resume/reset/cancel/alerts, supported wake lock with fallback and history/rating/notes/photo. Background alerts vary.
 
 Planner: four meal slots, recipes/custom meals/servings, move/replace/remove/duplicate/copy-week with accessible alternatives to dragging. Suggestions use real stored recipes only. Review scaled compatible ingredients, exclude available items and choose shopping list.
 
@@ -99,6 +99,6 @@ Review security, fix/exercise findings. Report completed/partial/unimplemented f
 
 Keep TanStack Start, Expo, shared Lovable Cloud and generated native APIs. Share pure schema/calendar/ingredient logic, preserving platform-specific screens. Split browser product modules as added.
 
-Extend existing entities rather than duplicate them; normalize new recipe/ingredient/meal/cooking/letter/link/notification/media records. Add grants/indexes/parent ownership and command-specific RLS per change. Ordinary operations act as caller; privileged delivery is narrowly authenticated. Paginate growing collections instead of a blanket snapshot. No destructive migration, hidden finance processing or silent offline overwrites.
+Extend existing entities rather than duplicate them; normalize new recipe/ingredient/meal/cooking/letter/link/notification/media records. Add grants/indexes/parent ownership and RLS. Ordinary operations act as caller; privileged delivery is narrowly authenticated. Paginate growing collections instead of a blanket snapshot. No destructive migration, hidden finance processing or silent offline overwrites.
 
 Reviewed recipe/dictionary content and licensed images require research/review/import; personal photos are optional uploads. Full two-person acceptance needs the second adult's session, never their password in chat. Push needs supported permission/configuration. Published PWA/offline checks wait for explicit publication approval. Native shell changes may require rebuild/reopen; keep the existing native app alongside PWA.

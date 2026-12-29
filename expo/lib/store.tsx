@@ -12,6 +12,7 @@ import { type GetSnapshotOutput, getSnapshot, type ListTransactionsOutput, listT
 import { type Key, type Lang, translate } from "./i18n";
 import { BackendUnavailableError } from "./lovable-api";
 import { useSession } from "./supabase-auth";
+import {cachedShopping,saveShopping,purgeShopping,flushShopping} from "./shopping-offline";
 import { today } from "./time";
 
 export type Snapshot = GetSnapshotOutput;
@@ -81,19 +82,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     try {
       const now = today();
       setDay(now);
-      const nextTxs = await listTransactions({ from: "1900-01-01", today: now });
       const nextSnap = await getSnapshot();
       // Repeating rules may just have created bills; read them with the same answer.
+      await saveShopping(nextSnap);
       setSnap(nextSnap);
-      setTxs(nextTxs.transactions);
+      setTxs([]);
       setStatus("ready");
       const me = nextSnap.members.find((m) => m.userId === nextSnap.me);
       if (me && isLang(me.language)) applyLang(me.language);
       if (me && isTheme(me.theme)) applyTheme(me.theme);
     } catch (error) {
+      if(userId){const cache=await cachedShopping(userId);if(cache)setSnap(cache);}
       setStatus((current) => (current === "ready" ? "ready" : error instanceof BackendUnavailableError ? "offline" : "error"));
     }
-  }, [applyLang, applyTheme]);
+  }, [applyLang, applyTheme, userId]);
 
   const refresh = useCallback(async () => {
     if (inflight.current) {
@@ -112,12 +114,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!userId) {
+      void purgeShopping();
       setSnap(null);
       setTxs([]);
       setStatus("loading");
       return;
     }
-    void refresh();
+    void flushShopping(userId).then(refresh);
     let channel: ReturnType<typeof supabase.channel> | null = null;
     let cancelled = false;
     void supabase.realtime.setAuth().then(() => {
@@ -130,7 +133,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         });
     });
     const sub = AppState.addEventListener("change", (state) => {
-      if (state === "active") void refresh();
+      if (state === "active") void flushShopping(userId).then(refresh);
     });
     return () => {
       cancelled = true;

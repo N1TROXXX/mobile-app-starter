@@ -5,7 +5,10 @@ import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { Check, Chip, Display, Empty, IconButton, Muted, Page, Row, Section, Sheet } from "@/components/app";
 import { useForm } from "@/components/form";
 import { clearCheckedItems, createShoppingItem, createShoppingList, deleteShoppingList, updateShoppingItem, updateShoppingList } from "@/lib/api.gen";
-import { formatSEK } from "@/lib/finance";
+import * as Crypto from "expo-crypto";
+import {enqueueShopping,flushShopping,readOutbox} from "@/lib/shopping-offline";
+import {phrase} from "@/lib/lifestyle-i18n";
+import {KeyboardAvoidingView,Platform,Share} from "react-native";
 import { itemForm, SHOP_KINDS } from "@/lib/forms";
 import { listName, translate_key, useHome } from "@/lib/store";
 import { useThemeColors } from "@/lib/theme";
@@ -18,6 +21,9 @@ export default function Shopping() {
   const params = useLocalSearchParams<{ list?: string }>();
   const [listId, setListId] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
+  const [pending,setPending]=useState(0);
+  const [shoppingMode,setShoppingMode]=useState(false);
+  useEffect(()=>{void readOutbox(snap.me).then(a=>setPending(a.length));},[snap]);
   useEffect(() => {
     if (params.list) setListId(params.list);
   }, [params.list]);
@@ -34,11 +40,14 @@ export default function Shopping() {
     if (!clean || !list) return;
     setDraft("");
     const known = snap.products.find((p) => p.name.toLowerCase() === clean.toLowerCase());
-    void run(() => createShoppingItem({ listId: list.id, name: clean, quantity: 1, category: extra?.category ?? known?.category ?? "other", priceMinor: extra?.priceMinor ?? known?.priceMinor ?? null }));
+    const id=Crypto.randomUUID();
+    const payload={listId:list.id,name:clean,quantity:1,category:extra?.category??known?.category??"other"};
+    patch(s=>({...s,items:[...s.items,{id,...payload,priceMinor:null,checkedAt:null,createdAt:new Date().toISOString(),revision:0}]}));
+    void (async()=>{await enqueueShopping(snap.me,{itemId:id,revision:0,action:"create",payload});setPending((await readOutbox(snap.me)).length);await flushShopping(snap.me);await home.refresh();})();
   };
   const toggle = (id: string, checked: boolean) => {
     patch((s) => ({ ...s, items: s.items.map((x) => (x.id === id ? { ...x, checkedAt: checked ? new Date().toISOString() : null } : x)) }));
-    void run(() => updateShoppingItem({ id, checked }));
+    void (async()=>{await enqueueShopping(snap.me,{itemId:id,revision:snap.items.find(a=>a.id===id)?.revision??0,action:"update",payload:{checked}});setPending((await readOutbox(snap.me)).length);await flushShopping(snap.me);await home.refresh();})();
   };
   const listForm = (existing?: (typeof snap.lists)[number]) =>
     form.open({
@@ -61,7 +70,7 @@ export default function Shopping() {
   const groups = SHOP_KINDS.map((k) => ({ kind: k, rows: open.filter((i) => (SHOP_KINDS as readonly string[]).includes(i.category) ? i.category === k : k === "other") })).filter((g) => g.rows.length);
 
   return (
-    <>
+    <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==="ios"?"padding":"height"}>
       <Page
         title={t("shopping")}
         actions={
@@ -71,6 +80,8 @@ export default function Shopping() {
           </>
         }
       >
+        {pending?<Muted>{phrase(home.lang,"offline")} ({pending})</Muted>:null}
+        <View className="mb-item flex-row gap-stack"><Chip label="Shopping mode" selected={shoppingMode} onPress={()=>setShoppingMode(!shoppingMode)}/><Chip selected={false} label="Share" onPress={()=>void Share.share({message:listName(t,list!)+"\n"+items.map(a=>`${a.checkedAt?"✓":"□"} ${a.quantity} ${a.unit??""} ${a.name}`).join("\n")})}/></View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -20 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}>
           {snap.lists.map((l) => {
             const left = snap.items.filter((i) => i.listId === l.id && !i.checkedAt).length;
@@ -93,20 +104,6 @@ export default function Shopping() {
           <IconButton tone="filled" name="plus" label={t("add")} onPress={() => (draft.trim() ? add(draft) : list && itemForm(home, form.open, list.id))} />
         </View>
 
-        {items.length > 0 ? (
-          <View className="mt-margin flex-row items-baseline">
-            <Muted className="flex-1">{t("estTotal")}</Muted>
-            <Display size={28}>{formatSEK(cost(open), { decimals: false })}</Display>
-          </View>
-        ) : null}
-
-        {items.length === 0 ? <Empty icon="cart" title={t("emptyList")} body={t("emptyListBody")} /> : null}
-        {items.length > 0 && open.length === 0 ? (
-          <View className="mt-margin">
-            <Muted>{t("allBought")}</Muted>
-          </View>
-        ) : null}
-
         {groups.map((g) => (
           <Section key={g.kind} title={translate_key(t, `s_${g.kind}`)} className="mt-margin">
             <Sheet>
@@ -115,7 +112,6 @@ export default function Shopping() {
                   key={it.id}
                   title={it.name}
                   detail={it.quantity !== 1 ? `× ${String(it.quantity).replace(".", ",")}` : undefined}
-                  value={it.priceMinor ? formatSEK(Math.round(it.priceMinor * it.quantity)) : undefined}
                   valueTone="muted"
                   last={i === g.rows.length - 1}
                   onPress={() => list && itemForm(home, form.open, list.id, it)}
@@ -150,6 +146,6 @@ export default function Shopping() {
         ) : null}
       </Page>
       {form.element}
-    </>
+    </KeyboardAvoidingView>
   );
 }

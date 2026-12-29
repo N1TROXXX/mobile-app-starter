@@ -30,7 +30,7 @@ export default function Tasks() {
 
   return (
     <>
-      <Page title={t("tasks")} actions={<IconButton tone="filled" name="plus" label={t(tab === "notes" ? "newNote" : "newTask")} onPress={() => (tab === "notes" ? noteForm(home, form.open, "shared") : taskForm(home, form.open, undefined, filter === "maintenance" ? "maintenance" : "chore"))} />}>
+      <Page tab={false} title={t("tasks")} actions={<IconButton tone="filled" name="plus" label={t(tab === "notes" ? "newNote" : "newTask")} onPress={() => (tab === "notes" ? noteForm(home, form.open, "shared") : taskForm(home, form.open, undefined, filter === "maintenance" ? "maintenance" : "chore"))} />}>
         <SegmentedControl value={tab} onChange={setTab} options={[{ value: "pending", label: t("pending") }, { value: "completed", label: t("completed") }, { value: "notes", label: t("notes") }]} />
         {tab === "notes" ? (
           <View className="mt-inset">

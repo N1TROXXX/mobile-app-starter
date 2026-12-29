@@ -89,11 +89,11 @@ function Household() {
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="family" options={{ ...pushed, title: t("family") }} />
       <Stack.Screen name="documents" options={{ ...pushed, title: t("documents") }} />
+      <Stack.Screen name="tasks" options={{ ...pushed, title: t("tasks") }} />
+      <Stack.Screen name="letters" options={{ ...pushed, title: "Letters" }} />
+      <Stack.Screen name="saved-links" options={{ ...pushed, title: "Saved links" }} />
+      <Stack.Screen name="notifications" options={{ ...pushed, title: "Notifications" }} />
       <Stack.Screen name="settings" options={{ ...pushed, title: t("settings") }} />
-      <Stack.Screen name="money/reports" options={{ ...pushed, title: t("reports"), headerBackTitle: t("money") }} />
-      <Stack.Screen name="money/plan" options={{ ...pushed, title: t("repeating"), headerBackTitle: t("money") }} />
-      <Stack.Screen name="money/categories" options={{ ...pushed, title: t("categories"), headerBackTitle: t("money") }} />
-      <Stack.Screen name="money/import" options={{ ...pushed, title: t("importCsv"), headerBackTitle: t("money") }} />
     </Stack>
     </>
   );

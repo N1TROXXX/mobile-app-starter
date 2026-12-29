@@ -1,0 +1,9 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';import * as Crypto from 'expo-crypto';import {syncShopping,type GetSnapshotOutput,type SyncShoppingInput} from './api.gen';
+const prefix='ourhome.shopping.';type Pending=SyncShoppingInput&{conflict?:boolean};
+export async function readOutbox(user:string):Promise<Pending[]>{try{return JSON.parse(await AsyncStorage.getItem(prefix+'outbox.'+user)??'[]');}catch{return [];}}
+export async function writeOutbox(user:string,rows:Pending[]){await AsyncStorage.setItem(prefix+'outbox.'+user,JSON.stringify(rows));}
+export async function enqueueShopping(user:string,m:Omit<SyncShoppingInput,'mutationId'>){await writeOutbox(user,[...await readOutbox(user),{...m,mutationId:Crypto.randomUUID()}]);}
+const active=new Map<string,Promise<void>>();export function flushShopping(user:string){const running=active.get(user);if(running)return running;const p=(async()=>{for(const m of await readOutbox(user)){if(m.conflict)continue;try{const r=await syncShopping(m);const rows=await readOutbox(user);if(r.state==='conflict')await writeOutbox(user,rows.map(a=>a.mutationId===m.mutationId?{...a,conflict:true}:a));else await writeOutbox(user,rows.filter(a=>a.mutationId!==m.mutationId));}catch{break;}}})().finally(()=>active.delete(user));active.set(user,p);return p;}
+export async function saveShopping(s:GetSnapshotOutput){await AsyncStorage.setItem(prefix+'cache.'+s.me,JSON.stringify({...s,accounts:[],categories:[],recurring:[],bills:[],goals:[],events:[],tasks:[],notes:[],family:[],dates:[],documents:[],invites:[],products:[]}));}
+export async function cachedShopping(user:string):Promise<GetSnapshotOutput|null>{try{return JSON.parse(await AsyncStorage.getItem(prefix+'cache.'+user)??'null');}catch{return null;}}
+export async function purgeShopping(){const keys=(await AsyncStorage.getAllKeys()).filter(a=>a.startsWith(prefix));await AsyncStorage.multiRemove(keys);}

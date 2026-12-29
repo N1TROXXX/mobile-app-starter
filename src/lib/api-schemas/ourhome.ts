@@ -64,7 +64,7 @@ export const Bill = z.object({
   transactionId: id.nullable(),
 });
 export const Goal = z.object({ id, name, targetMinor: money, savedMinor: money, targetOn: day.nullable() });
-export const ShoppingList = z.object({ id, name: text(60), systemKey: z.string().nullable() });
+export const ShoppingList = z.object({ id, name: text(60), systemKey: z.string().nullable(), archived:z.boolean().optional(),position:z.number().optional(),store:z.string().optional() });
 export const ShoppingItem = z.object({
   id,
   listId: id,
@@ -72,6 +72,7 @@ export const ShoppingItem = z.object({
   quantity: z.number().positive().max(9999),
   category: text(30),
   priceMinor: money.nullable(),
+  unit:z.string().optional(),nameKa:z.string().optional(),nameSv:z.string().optional(),note:z.string().optional(),link:z.string().optional(),createdBy:z.string().nullable().optional(),purchasedBy:z.string().nullable().optional(),position:z.number().optional(),revision:z.number().optional(),
   checkedAt: z.string().nullable(),
   createdAt: z.string(),
 });
@@ -79,6 +80,7 @@ export const Product = z.object({ id, name: z.string(), category: z.string(), pr
 export const Event = z.object({
   id,
   title: name,
+  endDate:z.iso.date().nullable().optional(),allDay:z.boolean().optional(),assigneeUserId:z.uuid().nullable().optional(),color:z.string().optional(),mapUrl:z.string().optional(),reminders:z.array(z.number()).optional(),exceptions:z.record(z.string(),z.union([z.string(),z.boolean(),z.number(),z.null()])).optional(),createdBy:z.string().nullable().optional(),
   category: text(30),
   onDate: day,
   startTime: clock.nullable(),

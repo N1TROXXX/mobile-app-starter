@@ -151,12 +151,11 @@ export function itemForm(c: Ctx, open: Open, listId: string, existing?: Snapshot
       { key: "name", label: c.t("name"), type: "text", required: true },
       ...(existing ? [] : [{ key: "listId", label: c.t("shopping"), type: "choice" as const, required: true, options: c.snap.lists.map((l) => ({ value: l.id, label: listName(c.t, l) })) }]),
       { key: "quantity", label: c.t("quantity"), type: "number", required: true },
-      { key: "price", label: c.t("price"), type: "money" },
       { key: "category", label: c.t("category"), type: "choice", required: true, options: SHOP_KINDS.map((k) => ({ value: k, label: translate_key(c.t, `s_${k}`) })) },
     ],
     initial: { name: existing?.name ?? "", listId, quantity: existing?.quantity ?? 1, price: existing?.priceMinor ?? undefined, category: existing?.category ?? "other" },
     onSubmit: (v) => {
-      const body = { name: str(v["name"]), quantity: num(v["quantity"]) || 1, priceMinor: numOrNull(v["price"]), category: str(v["category"]) || "other" };
+      const body = { name: str(v["name"]), quantity: num(v["quantity"]) || 1, priceMinor: null, category: str(v["category"]) || "other" };
       return c.run(() => (existing ? api.updateShoppingItem({ id: existing.id, ...body }) : api.createShoppingItem({ ...body, listId: str(v["listId"]) || listId })));
     },
     onDelete: existing ? () => c.run(() => api.deleteShoppingItem({ id: existing.id }), c.t("deleted")) : undefined,

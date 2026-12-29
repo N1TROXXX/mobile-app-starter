@@ -23,7 +23,6 @@ export function ReminderSchedules() {
     if (permission !== "granted" && permission !== "provisional") return [];
     const now = Date.now();
     const out: { id: string; kind: "household"; title: string; at: Date }[] = [];
-    for (const b of snap.bills) if (!b.paidOn && b.dueOn >= today) out.push({ id: `bill:${b.id}`, kind: "household", title: `${t("bill")}: ${b.name}`, at: stockholmInstant(b.dueOn) });
     for (const k of snap.tasks) if (!k.doneAt && k.dueOn && k.dueOn >= today) out.push({ id: `task:${k.id}`, kind: "household", title: `${t("task")}: ${k.title}`, at: stockholmInstant(k.dueOn) });
     for (const a of agendaBetween(snap, today, 30, t)) out.push({ id: `event:${a.id}`, kind: "household", title: a.title, at: new Date(stockholmInstant(a.day, a.startTime ?? "09:00").getTime() - (a.startTime ? 30 * 60000 : 0)) });
     return out.filter((p) => p.at.getTime() > now).sort((a,b) => a.at.getTime()-b.at.getTime()).slice(0,60);

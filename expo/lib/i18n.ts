@@ -2,7 +2,8 @@
 export type Lang = "en" | "sv" | "ka";
 
 const en = {
-  reminders: "Reminders", remindersBody: "Get a quiet reminder for bills and tasks due today, and 30 minutes before calendar events. Private details stay hidden on the lock screen.", remindersOn: "Reminders are on", enableReminders: "Enable reminders", continue: "Continue",
+  reminders: "Reminders", remindersBody: "Get a quiet reminder for tasks due today, and 30 minutes before calendar events. Private details stay hidden on the lock screen.", remindersOn: "Reminders are on", enableReminders: "Enable reminders", continue: "Continue",
+  kitchen:"Kitchen", more:"More",
   // navigation
   home: "Home", money: "Money", shopping: "Shopping", calendar: "Calendar", tasks: "Tasks", family: "Family", documents: "Documents", settings: "Settings",
   // common
@@ -76,7 +77,7 @@ type Dict = Record<Key, string>;
 
 const sv: Dict = {
   reminders: "Påminnelser", remindersBody: "Få en diskret påminnelse om dagens räkningar och sysslor, och 30 minuter före kalenderhändelser. Privata detaljer döljs på låsskärmen.", remindersOn: "Påminnelser är på", enableReminders: "Slå på påminnelser", continue: "Fortsätt",
-  home: "Hem", money: "Ekonomi", shopping: "Inköp", calendar: "Kalender", tasks: "Sysslor", family: "Familj", documents: "Dokument", settings: "Inställningar",
+  kitchen:"Kök", more:"Mer", home: "Hem", money: "Ekonomi", shopping: "Inköp", calendar: "Kalender", tasks: "Sysslor", family: "Familj", documents: "Dokument", settings: "Inställningar",
   save: "Spara", cancel: "Avbryt", delete: "Ta bort", edit: "Ändra", add: "Lägg till", done: "Klar", undo: "Ångra", retry: "Försök igen", close: "Stäng", search: "Sök",
   all: "Alla", none: "Ingen", today: "Idag", tomorrow: "Imorgon", yesterday: "Igår", optional: "valfritt", name: "Namn", title: "Rubrik", notes: "Anteckningar",
   amount: "Belopp", date: "Datum", category: "Kategori", shared: "Gemensam", personal: "Personlig", who: "Vems", both: "Båda", repeat: "Upprepas",
@@ -133,7 +134,7 @@ const sv: Dict = {
 
 const ka: Dict = {
   reminders: "შეხსენებები", remindersBody: "მიიღეთ შეხსენება დღევანდელ ქვითრებსა და საქმეებზე და ღონისძიებამდე 30 წუთით ადრე. პირადი დეტალები დაბლოკილ ეკრანზე დამალულია.", remindersOn: "შეხსენებები ჩართულია", enableReminders: "შეხსენებების ჩართვა", continue: "გაგრძელება",
-  home: "მთავარი", money: "ფინანსები", shopping: "საყიდლები", calendar: "კალენდარი", tasks: "საქმეები", family: "ოჯახი", documents: "დოკუმენტები", settings: "პარამეტრები",
+  kitchen:"სამზარეულო", more:"მეტი", home: "მთავარი", money: "ფინანსები", shopping: "საყიდლები", calendar: "კალენდარი", tasks: "საქმეები", family: "ოჯახი", documents: "დოკუმენტები", settings: "პარამეტრები",
   save: "შენახვა", cancel: "გაუქმება", delete: "წაშლა", edit: "შეცვლა", add: "დამატება", done: "მზადაა", undo: "დაბრუნება", retry: "თავიდან ცდა", close: "დახურვა", search: "ძიება",
   all: "ყველა", none: "არცერთი", today: "დღეს", tomorrow: "ხვალ", yesterday: "გუშინ", optional: "არასავალდებულო", name: "სახელი", title: "სათაური", notes: "ჩანაწერები",
   amount: "თანხა", date: "თარიღი", category: "კატეგორია", shared: "საერთო", personal: "პირადი", who: "ვისი", both: "ორივე", repeat: "მეორდება",

@@ -1,8 +1,9 @@
 // Browser calls the same declared operations as the phone, using its own session.
+import contract from "../../../expo/lib/api-contract.json";
 import { supabase } from "@/integrations/supabase/client";
 
 export async function operation<T = unknown>(name: string, input: Record<string, unknown> = {}): Promise<T> {
- const spec = operations[name];
+ const spec = contract.operations.find(o=>o.name===name) ?? operations[name];
  if (!spec) throw new Error("Unknown operation");
  const {data} = await supabase.auth.getSession();
  const query = spec.method === "GET" || spec.method === "DELETE";

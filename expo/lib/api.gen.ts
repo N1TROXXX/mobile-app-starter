@@ -98,6 +98,68 @@ export function createCategory(input: CreateCategoryInput): Promise<CreateCatego
   return api.post<CreateCategoryOutput>(`/api/public/categories`, input).then((data) => _knownEnums(data, {"props":{"kind":{"enum":["income","expense"]}}}) as CreateCategoryOutput);
 }
 
+export interface CreateCommentInput {
+  eventId: string;
+  body: string;
+}
+export interface CreateCommentOutput {
+  id: string;
+  eventId: string;
+  userId: string;
+  body: string;
+  createdAt: string;
+}
+export function createComment(input: CreateCommentInput): Promise<CreateCommentOutput> {
+  return api.post<CreateCommentOutput>(`/api/public/event-comments`, input);
+}
+
+export interface CreateCookingInput {
+  recipeId?: string | null;
+  title: string;
+  step?: number;
+  /**
+   * @maxItems 30
+   */
+  timers?: {
+    id: string;
+    label: string;
+    duration: number;
+    remaining: number;
+    endsAt: number | null;
+    done?: boolean;
+  }[];
+  completedAt?: string | null;
+  rating?: number | null;
+  note?: string;
+  imagePath?: string;
+}
+export interface CreateCookingOutput {
+  recipeId: string | null;
+  title: string;
+  step: number;
+  /**
+   * @maxItems 30
+   */
+  timers: {
+    id: string;
+    label: string;
+    duration: number;
+    remaining: number;
+    endsAt: number | null;
+    done: boolean;
+  }[];
+  completedAt: string | null;
+  rating: number | null;
+  note: string;
+  imagePath: string;
+  id: string;
+  userId: string;
+  updatedAt: string;
+}
+export function createCooking(input: CreateCookingInput): Promise<CreateCookingOutput> {
+  return api.post<CreateCookingOutput>(`/api/public/cooking`, input);
+}
+
 export interface CreateDocumentInput {
   name: string;
   kind: "receipt" | "warranty" | "other";
@@ -124,6 +186,16 @@ export function createDocument(input: CreateDocumentInput): Promise<CreateDocume
 
 export interface CreateEventInput {
   title: string;
+  endDate?: string | null;
+  allDay?: boolean;
+  assigneeUserId?: string | null;
+  color?: string;
+  mapUrl?: string;
+  reminders?: number[];
+  exceptions?: {
+    [k: string]: string | boolean | number | null | undefined;
+  };
+  createdBy?: string | null;
   category: string;
   onDate: string;
   startTime: string | null;
@@ -138,6 +210,16 @@ export interface CreateEventInput {
 export interface CreateEventOutput {
   id: string;
   title: string;
+  endDate?: string | null;
+  allDay?: boolean;
+  assigneeUserId?: string | null;
+  color?: string;
+  mapUrl?: string;
+  reminders?: number[];
+  exceptions?: {
+    [k: string]: string | boolean | number | null | undefined;
+  };
+  createdBy?: string | null;
   category: string;
   onDate: string;
   startTime: string | null;
@@ -207,6 +289,27 @@ export function createGoal(input: CreateGoalInput): Promise<CreateGoalOutput> {
   return api.post<CreateGoalOutput>(`/api/public/goals`, input);
 }
 
+export interface CreateIngredientInput {
+  name: string;
+  nameKa?: string;
+  nameSv?: string;
+  aliases?: string;
+  substitute?: string;
+  source?: string;
+}
+export interface CreateIngredientOutput {
+  name: string;
+  nameKa: string;
+  nameSv: string;
+  aliases: string;
+  substitute: string;
+  source: string;
+  id: string;
+}
+export function createIngredient(input: CreateIngredientInput): Promise<CreateIngredientOutput> {
+  return api.post<CreateIngredientOutput>(`/api/public/ingredients`, input);
+}
+
 export interface CreateInviteInput {
   email: string;
 }
@@ -216,6 +319,50 @@ export interface CreateInviteOutput {
 }
 export function createInvite(input: CreateInviteInput): Promise<CreateInviteOutput> {
   return api.post<CreateInviteOutput>(`/api/public/invites`, input);
+}
+
+export interface CreateLetterInput {
+  recipientId: string;
+  title?: string;
+  body?: string;
+  stationery?: "ivory" | "sage" | "rose" | "sand";
+  status?: "draft" | "sent";
+  deliverAt?: string | null;
+}
+export interface CreateLetterOutput {
+  recipientId: string;
+  title: string;
+  body: string;
+  stationery: "ivory" | "sage" | "rose" | "sand" | "__unknown__";
+  status: "draft" | "sent" | "__unknown__";
+  deliverAt: string | null;
+  id: string;
+  senderId: string;
+  openedAt: string | null;
+  createdAt: string;
+}
+export function createLetter(input: CreateLetterInput): Promise<CreateLetterOutput> {
+  return api.post<CreateLetterOutput>(`/api/public/letters`, input).then((data) => _knownEnums(data, {"props":{"stationery":{"enum":["ivory","sage","rose","sand"]},"status":{"enum":["draft","sent"]}}}) as CreateLetterOutput);
+}
+
+export interface CreateMealInput {
+  recipeId?: string | null;
+  onDate: string;
+  slot: "breakfast" | "lunch" | "dinner" | "dessert";
+  title?: string;
+  servings?: number;
+}
+export interface CreateMealOutput {
+  recipeId: string | null;
+  onDate: string;
+  slot: "breakfast" | "lunch" | "dinner" | "dessert" | "__unknown__";
+  title: string;
+  servings: number;
+  id: string;
+  createdAt: string;
+}
+export function createMeal(input: CreateMealInput): Promise<CreateMealOutput> {
+  return api.post<CreateMealOutput>(`/api/public/meal-plan`, input).then((data) => _knownEnums(data, {"props":{"slot":{"enum":["breakfast","lunch","dinner","dessert"]}}}) as CreateMealOutput);
 }
 
 export interface CreateNoteInput {
@@ -232,6 +379,107 @@ export interface CreateNoteOutput {
 }
 export function createNote(input: CreateNoteInput): Promise<CreateNoteOutput> {
   return api.post<CreateNoteOutput>(`/api/public/notes`, input).then((data) => _knownEnums(data, {"props":{"kind":{"enum":["shared","family"]}}}) as CreateNoteOutput);
+}
+
+export interface CreateRecipeInput {
+  title: string;
+  titleKa?: string;
+  titleSv?: string;
+  description?: string;
+  cuisine?: string;
+  region?: string;
+  category?: string;
+  difficulty?: "easy" | "medium" | "advanced";
+  servings?: number;
+  prepMinutes?: number;
+  cookMinutes?: number;
+  vegetarian?: boolean;
+  fasting?: boolean;
+  /**
+   * @minItems 1
+   * @maxItems 200
+   */
+  ingredients: {
+    name: string;
+    nameKa?: string;
+    nameSv?: string;
+    quantity: number;
+    unit: string;
+    scalable?: boolean;
+    optional?: boolean;
+    alternative?: string;
+  }[];
+  /**
+   * @minItems 1
+   * @maxItems 150
+   */
+  steps: {
+    text: string;
+    minutes?: number;
+  }[];
+  allergens?: string;
+  equipment?: string;
+  sourceUrl?: string;
+  sourceName?: string;
+  verification?: "personal" | "unreviewed" | "source-reviewed" | "tested";
+  verifiedOn?: string | null;
+  imagePath?: string;
+  videoUrl?: string;
+  archived?: boolean;
+  externalId?: string | null;
+}
+export interface CreateRecipeOutput {
+  title: string;
+  titleKa: string;
+  titleSv: string;
+  description: string;
+  cuisine: string;
+  region: string;
+  category: string;
+  difficulty: "easy" | "medium" | "advanced" | "__unknown__";
+  servings: number;
+  prepMinutes: number;
+  cookMinutes: number;
+  vegetarian: boolean;
+  fasting: boolean;
+  /**
+   * @minItems 1
+   * @maxItems 200
+   */
+  ingredients: {
+    name: string;
+    nameKa: string;
+    nameSv: string;
+    quantity: number;
+    unit: string;
+    scalable: boolean;
+    optional: boolean;
+    alternative: string;
+  }[];
+  /**
+   * @minItems 1
+   * @maxItems 150
+   */
+  steps: {
+    text: string;
+    minutes: number;
+  }[];
+  allergens: string;
+  equipment: string;
+  sourceUrl: string;
+  sourceName: string;
+  verification: "personal" | "unreviewed" | "source-reviewed" | "tested" | "__unknown__";
+  verifiedOn: string | null;
+  imagePath: string;
+  videoUrl: string;
+  archived: boolean;
+  externalId: string | null;
+  id: string;
+  createdBy: string;
+  createdAt: string;
+}
+export function createRecipe(input: CreateRecipeInput): Promise<CreateRecipeOutput> {
+  return api.post<CreateRecipeOutput>(`/api/public/recipes`, input).then((data) => _knownEnums(data, {"props":{"difficulty":{"enum":["easy","medium","advanced"]},"verification":{"enum":["personal","unreviewed","source-reviewed","tested"]}}}) as CreateRecipeOutput);
 }
 
 export interface CreateRecurringInput {
@@ -263,12 +511,40 @@ export function createRecurring(input: CreateRecurringInput): Promise<CreateRecu
   return api.post<CreateRecurringOutput>(`/api/public/recurring`, input).then((data) => _knownEnums(data, {"props":{"kind":{"enum":["income","expense","bill"]},"frequency":{"enum":["weekly","monthly","yearly"]},"scope":{"enum":["shared","personal"]}}}) as CreateRecurringOutput);
 }
 
+export interface CreateSavedLinkInput {
+  title: string;
+  url: string;
+  category?: string;
+  note?: string;
+}
+export interface CreateSavedLinkOutput {
+  title: string;
+  url: string;
+  category: string;
+  note: string;
+  id: string;
+  createdBy: string;
+  createdAt: string;
+}
+export function createSavedLink(input: CreateSavedLinkInput): Promise<CreateSavedLinkOutput> {
+  return api.post<CreateSavedLinkOutput>(`/api/public/saved-links`, input);
+}
+
 export interface CreateShoppingItemInput {
   listId: string;
   name: string;
   quantity: number;
   category: string;
   priceMinor: number | null;
+  unit?: string;
+  nameKa?: string;
+  nameSv?: string;
+  note?: string;
+  link?: string;
+  createdBy?: string | null;
+  purchasedBy?: string | null;
+  position?: number;
+  revision?: number;
 }
 export interface CreateShoppingItemOutput {
   id: string;
@@ -277,6 +553,15 @@ export interface CreateShoppingItemOutput {
   quantity: number;
   category: string;
   priceMinor: number | null;
+  unit?: string;
+  nameKa?: string;
+  nameSv?: string;
+  note?: string;
+  link?: string;
+  createdBy?: string | null;
+  purchasedBy?: string | null;
+  position?: number;
+  revision?: number;
   checkedAt: string | null;
   createdAt: string;
 }
@@ -286,11 +571,17 @@ export function createShoppingItem(input: CreateShoppingItemInput): Promise<Crea
 
 export interface CreateShoppingListInput {
   name: string;
+  archived?: boolean;
+  position?: number;
+  store?: string;
 }
 export interface CreateShoppingListOutput {
   id: string;
   name: string;
   systemKey: string | null;
+  archived?: boolean;
+  position?: number;
+  store?: string;
 }
 export function createShoppingList(input: CreateShoppingListInput): Promise<CreateShoppingListOutput> {
   return api.post<CreateShoppingListOutput>(`/api/public/shopping-lists`, input);
@@ -378,6 +669,26 @@ export function deleteCategory(input: DeleteCategoryInput): Promise<DeleteCatego
   return api.delete<DeleteCategoryOutput>(`/api/public/categories` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteCategoryOutput);
 }
 
+export interface DeleteCommentInput {
+  id: string;
+}
+export interface DeleteCommentOutput {
+  ok: true | "__unknown__";
+}
+export function deleteComment(input: DeleteCommentInput): Promise<DeleteCommentOutput> {
+  return api.delete<DeleteCommentOutput>(`/api/public/event-comments` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteCommentOutput);
+}
+
+export interface DeleteCookingInput {
+  id: string;
+}
+export interface DeleteCookingOutput {
+  ok: true | "__unknown__";
+}
+export function deleteCooking(input: DeleteCookingInput): Promise<DeleteCookingOutput> {
+  return api.delete<DeleteCookingOutput>(`/api/public/cooking` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteCookingOutput);
+}
+
 export interface DeleteDocumentInput {
   id: string;
 }
@@ -428,6 +739,16 @@ export function deleteGoal(input: DeleteGoalInput): Promise<DeleteGoalOutput> {
   return api.delete<DeleteGoalOutput>(`/api/public/goals` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteGoalOutput);
 }
 
+export interface DeleteIngredientInput {
+  id: string;
+}
+export interface DeleteIngredientOutput {
+  ok: true | "__unknown__";
+}
+export function deleteIngredient(input: DeleteIngredientInput): Promise<DeleteIngredientOutput> {
+  return api.delete<DeleteIngredientOutput>(`/api/public/ingredients` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteIngredientOutput);
+}
+
 export interface DeleteInviteInput {
   id: string;
 }
@@ -436,6 +757,36 @@ export interface DeleteInviteOutput {
 }
 export function deleteInvite(input: DeleteInviteInput): Promise<DeleteInviteOutput> {
   return api.delete<DeleteInviteOutput>(`/api/public/invites` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteInviteOutput);
+}
+
+export interface DeleteLetterInput {
+  id: string;
+}
+export interface DeleteLetterOutput {
+  ok: true | "__unknown__";
+}
+export function deleteLetter(input: DeleteLetterInput): Promise<DeleteLetterOutput> {
+  return api.delete<DeleteLetterOutput>(`/api/public/letters` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteLetterOutput);
+}
+
+export interface DeleteMealInput {
+  id: string;
+}
+export interface DeleteMealOutput {
+  ok: true | "__unknown__";
+}
+export function deleteMeal(input: DeleteMealInput): Promise<DeleteMealOutput> {
+  return api.delete<DeleteMealOutput>(`/api/public/meal-plan` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteMealOutput);
+}
+
+export interface DeleteMediaInput {
+  id: string;
+}
+export interface DeleteMediaOutput {
+  ok: true | "__unknown__";
+}
+export function deleteMedia(input: DeleteMediaInput): Promise<DeleteMediaOutput> {
+  return api.delete<DeleteMediaOutput>(`/api/public/media` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteMediaOutput);
 }
 
 export interface DeleteMyAccountOutput {
@@ -456,6 +807,16 @@ export function deleteNote(input: DeleteNoteInput): Promise<DeleteNoteOutput> {
   return api.delete<DeleteNoteOutput>(`/api/public/notes` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteNoteOutput);
 }
 
+export interface DeleteRecipeInput {
+  id: string;
+}
+export interface DeleteRecipeOutput {
+  ok: true | "__unknown__";
+}
+export function deleteRecipe(input: DeleteRecipeInput): Promise<DeleteRecipeOutput> {
+  return api.delete<DeleteRecipeOutput>(`/api/public/recipes` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteRecipeOutput);
+}
+
 export interface DeleteRecurringInput {
   id: string;
 }
@@ -464,6 +825,16 @@ export interface DeleteRecurringOutput {
 }
 export function deleteRecurring(input: DeleteRecurringInput): Promise<DeleteRecurringOutput> {
   return api.delete<DeleteRecurringOutput>(`/api/public/recurring` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteRecurringOutput);
+}
+
+export interface DeleteSavedLinkInput {
+  id: string;
+}
+export interface DeleteSavedLinkOutput {
+  ok: true | "__unknown__";
+}
+export function deleteSavedLink(input: DeleteSavedLinkInput): Promise<DeleteSavedLinkOutput> {
+  return api.delete<DeleteSavedLinkOutput>(`/api/public/saved-links` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as DeleteSavedLinkOutput);
 }
 
 export interface DeleteShoppingItemInput {
@@ -523,6 +894,134 @@ export interface GetDocumentLinkOutput {
 /** A link to open one document, valid for five minutes */
 export function getDocumentLink(input: GetDocumentLinkInput): Promise<GetDocumentLinkOutput> {
   return api.get<GetDocumentLinkOutput>(`/api/public/documents` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface GetLifestyleOutput {
+  preferences: {
+    /**
+     * @maxItems 6
+     */
+    widgets: ("calendar" | "shopping" | "meals" | "letters" | "dates" | "tasks" | "__unknown__")[];
+    seasonal: boolean;
+    heroPath: string;
+    notifications: {
+      events: boolean;
+      letters: boolean;
+      dates: boolean;
+      shopping: boolean;
+      meals: boolean;
+      quietStart: string;
+      quietEnd: string;
+      privatePreview: boolean;
+    };
+  };
+  letters: {
+    recipientId: string;
+    title: string;
+    body: string;
+    stationery: "ivory" | "sage" | "rose" | "sand" | "__unknown__";
+    status: "draft" | "sent" | "__unknown__";
+    deliverAt: string | null;
+    id: string;
+    senderId: string;
+    openedAt: string | null;
+    createdAt: string;
+  }[];
+  links: {
+    title: string;
+    url: string;
+    category: string;
+    note: string;
+    id: string;
+    createdBy: string;
+    createdAt: string;
+  }[];
+  meals: {
+    recipeId: string | null;
+    onDate: string;
+    slot: "breakfast" | "lunch" | "dinner" | "dessert" | "__unknown__";
+    title: string;
+    servings: number;
+    id: string;
+    createdAt: string;
+  }[];
+  feedback: {
+    recipeId: string;
+    favorite: boolean;
+    rating: number | null;
+    note: string;
+    id: string;
+    userId: string;
+  }[];
+  cooking: {
+    recipeId: string | null;
+    title: string;
+    step: number;
+    /**
+     * @maxItems 30
+     */
+    timers: {
+      id: string;
+      label: string;
+      duration: number;
+      remaining: number;
+      endsAt: number | null;
+      done: boolean;
+    }[];
+    completedAt: string | null;
+    rating: number | null;
+    note: string;
+    imagePath: string;
+    id: string;
+    userId: string;
+    updatedAt: string;
+  }[];
+  notifications: {
+    id: string;
+    title: string;
+    kind: string;
+    referenceId: string | null;
+    availableAt: string;
+    readAt: string | null;
+  }[];
+  attachments: {
+    id: string;
+    parentKind: "letter" | "recipe" | "event" | "shopping" | "date" | "cooking" | "profile" | "__unknown__";
+    parentId: string;
+    path: string;
+    name: string;
+    mimeType: string;
+    sizeBytes: number;
+    createdBy: string;
+  }[];
+  history: {
+    id: string;
+    name: string;
+    quantity: number;
+    unit: string;
+    purchasedBy: string;
+    purchasedAt: string;
+  }[];
+  comments: {
+    id: string;
+    eventId: string;
+    userId: string;
+    body: string;
+    createdAt: string;
+  }[];
+}
+export function getLifestyle(): Promise<GetLifestyleOutput> {
+  return api.get<GetLifestyleOutput>(`/api/public/lifestyle`).then((data) => _knownEnums(data, {"props":{"preferences":{"props":{"widgets":{"items":{"enum":["calendar","shopping","meals","letters","dates","tasks"]}}}},"letters":{"items":{"props":{"stationery":{"enum":["ivory","sage","rose","sand"]},"status":{"enum":["draft","sent"]}}}},"meals":{"items":{"props":{"slot":{"enum":["breakfast","lunch","dinner","dessert"]}}}},"attachments":{"items":{"props":{"parentKind":{"enum":["letter","recipe","event","shopping","date","cooking","profile"]}}}}}}) as GetLifestyleOutput);
+}
+
+export interface GetMediaLinkInput {
+  id: string;
+}
+export interface GetMediaLinkOutput {
+  url: string;
+}
+export function getMediaLink(input: GetMediaLinkInput): Promise<GetMediaLinkOutput> {
+  return api.get<GetMediaLinkOutput>(`/api/public/media` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
 export interface GetSnapshotOutput {
@@ -591,6 +1090,9 @@ export interface GetSnapshotOutput {
     id: string;
     name: string;
     systemKey: string | null;
+    archived?: boolean;
+    position?: number;
+    store?: string;
   }[];
   items: {
     id: string;
@@ -599,6 +1101,15 @@ export interface GetSnapshotOutput {
     quantity: number;
     category: string;
     priceMinor: number | null;
+    unit?: string;
+    nameKa?: string;
+    nameSv?: string;
+    note?: string;
+    link?: string;
+    createdBy?: string | null;
+    purchasedBy?: string | null;
+    position?: number;
+    revision?: number;
     checkedAt: string | null;
     createdAt: string;
   }[];
@@ -612,6 +1123,16 @@ export interface GetSnapshotOutput {
   events: {
     id: string;
     title: string;
+    endDate?: string | null;
+    allDay?: boolean;
+    assigneeUserId?: string | null;
+    color?: string;
+    mapUrl?: string;
+    reminders?: number[];
+    exceptions?: {
+      [k: string]: string | boolean | number | null | undefined;
+    };
+    createdBy?: string | null;
     category: string;
     onDate: string;
     startTime: string | null;
@@ -697,6 +1218,184 @@ export function importTransactions(input: ImportTransactionsInput): Promise<Impo
   return api.post<ImportTransactionsOutput>(`/api/public/transactions-list`, input);
 }
 
+export interface ListCookingsInput {
+  page?: number;
+  query?: string;
+}
+export interface ListCookingsOutput {
+  rows: {
+    recipeId: string | null;
+    title: string;
+    step: number;
+    /**
+     * @maxItems 30
+     */
+    timers: {
+      id: string;
+      label: string;
+      duration: number;
+      remaining: number;
+      endsAt: number | null;
+      done: boolean;
+    }[];
+    completedAt: string | null;
+    rating: number | null;
+    note: string;
+    imagePath: string;
+    id: string;
+    userId: string;
+    updatedAt: string;
+  }[];
+  hasMore: boolean;
+}
+export function listCookings(input: ListCookingsInput = {}): Promise<ListCookingsOutput> {
+  return api.get<ListCookingsOutput>(`/api/public/cooking` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface ListIngredientsInput {
+  page?: number;
+  query?: string;
+}
+export interface ListIngredientsOutput {
+  rows: {
+    name: string;
+    nameKa: string;
+    nameSv: string;
+    aliases: string;
+    substitute: string;
+    source: string;
+    id: string;
+  }[];
+  hasMore: boolean;
+}
+export function listIngredients(input: ListIngredientsInput = {}): Promise<ListIngredientsOutput> {
+  return api.get<ListIngredientsOutput>(`/api/public/ingredients` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface ListLettersInput {
+  page?: number;
+  query?: string;
+}
+export interface ListLettersOutput {
+  rows: {
+    recipientId: string;
+    title: string;
+    body: string;
+    stationery: "ivory" | "sage" | "rose" | "sand" | "__unknown__";
+    status: "draft" | "sent" | "__unknown__";
+    deliverAt: string | null;
+    id: string;
+    senderId: string;
+    openedAt: string | null;
+    createdAt: string;
+  }[];
+  hasMore: boolean;
+}
+export function listLetters(input: ListLettersInput = {}): Promise<ListLettersOutput> {
+  return api.get<ListLettersOutput>(`/api/public/letters` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"rows":{"items":{"props":{"stationery":{"enum":["ivory","sage","rose","sand"]},"status":{"enum":["draft","sent"]}}}}}}) as ListLettersOutput);
+}
+
+export interface ListMealsInput {
+  page?: number;
+  query?: string;
+}
+export interface ListMealsOutput {
+  rows: {
+    recipeId: string | null;
+    onDate: string;
+    slot: "breakfast" | "lunch" | "dinner" | "dessert" | "__unknown__";
+    title: string;
+    servings: number;
+    id: string;
+    createdAt: string;
+  }[];
+  hasMore: boolean;
+}
+export function listMeals(input: ListMealsInput = {}): Promise<ListMealsOutput> {
+  return api.get<ListMealsOutput>(`/api/public/meal-plan` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"rows":{"items":{"props":{"slot":{"enum":["breakfast","lunch","dinner","dessert"]}}}}}}) as ListMealsOutput);
+}
+
+export interface ListRecipesInput {
+  page?: number;
+  query?: string;
+}
+export interface ListRecipesOutput {
+  rows: {
+    title: string;
+    titleKa: string;
+    titleSv: string;
+    description: string;
+    cuisine: string;
+    region: string;
+    category: string;
+    difficulty: "easy" | "medium" | "advanced" | "__unknown__";
+    servings: number;
+    prepMinutes: number;
+    cookMinutes: number;
+    vegetarian: boolean;
+    fasting: boolean;
+    /**
+     * @minItems 1
+     * @maxItems 200
+     */
+    ingredients: {
+      name: string;
+      nameKa: string;
+      nameSv: string;
+      quantity: number;
+      unit: string;
+      scalable: boolean;
+      optional: boolean;
+      alternative: string;
+    }[];
+    /**
+     * @minItems 1
+     * @maxItems 150
+     */
+    steps: {
+      text: string;
+      minutes: number;
+    }[];
+    allergens: string;
+    equipment: string;
+    sourceUrl: string;
+    sourceName: string;
+    verification: "personal" | "unreviewed" | "source-reviewed" | "tested" | "__unknown__";
+    verifiedOn: string | null;
+    imagePath: string;
+    videoUrl: string;
+    archived: boolean;
+    externalId: string | null;
+    id: string;
+    createdBy: string;
+    createdAt: string;
+  }[];
+  hasMore: boolean;
+}
+export function listRecipes(input: ListRecipesInput = {}): Promise<ListRecipesOutput> {
+  return api.get<ListRecipesOutput>(`/api/public/recipes` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"rows":{"items":{"props":{"difficulty":{"enum":["easy","medium","advanced"]},"verification":{"enum":["personal","unreviewed","source-reviewed","tested"]}}}}}}) as ListRecipesOutput);
+}
+
+export interface ListSavedLinksInput {
+  page?: number;
+  query?: string;
+}
+export interface ListSavedLinksOutput {
+  rows: {
+    title: string;
+    url: string;
+    category: string;
+    note: string;
+    id: string;
+    createdBy: string;
+    createdAt: string;
+  }[];
+  hasMore: boolean;
+}
+export function listSavedLinks(input: ListSavedLinksInput = {}): Promise<ListSavedLinksOutput> {
+  return api.get<ListSavedLinksOutput>(`/api/public/saved-links` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface ListTransactionsInput {
   from: string;
   today: string;
@@ -719,6 +1418,84 @@ export interface ListTransactionsOutput {
 /** Creates what repeating rules are due, then returns every transaction from a date on */
 export function listTransactions(input: ListTransactionsInput): Promise<ListTransactionsOutput> {
   return api.get<ListTransactionsOutput>(`/api/public/transactions-list` + "?input=" + encodeURIComponent(JSON.stringify(input))).then((data) => _knownEnums(data, {"props":{"transactions":{"items":{"props":{"type":{"enum":["income","expense","transfer"]},"scope":{"enum":["shared","personal"]}}}}}}) as ListTransactionsOutput);
+}
+
+export interface OpenLetterInput {
+  id: string;
+}
+export interface OpenLetterOutput {
+  ok: true | "__unknown__";
+}
+export function openLetter(input: OpenLetterInput): Promise<OpenLetterOutput> {
+  return api.post<OpenLetterOutput>(`/api/public/letter-open`, input).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as OpenLetterOutput);
+}
+
+export interface ReadNotificationInput {
+  id: string;
+}
+export interface ReadNotificationOutput {
+  ok: true | "__unknown__";
+}
+export function readNotification(input: ReadNotificationInput): Promise<ReadNotificationOutput> {
+  return api.patch<ReadNotificationOutput>(`/api/public/notification-read`, input).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as ReadNotificationOutput);
+}
+
+export interface SavePreferencesInput {
+  /**
+   * @maxItems 6
+   */
+  widgets: ("calendar" | "shopping" | "meals" | "letters" | "dates" | "tasks")[];
+  seasonal: boolean;
+  heroPath: string;
+  notifications: {
+    events: boolean;
+    letters: boolean;
+    dates: boolean;
+    shopping: boolean;
+    meals: boolean;
+    quietStart: string;
+    quietEnd: string;
+    privatePreview: boolean;
+  };
+}
+export interface SavePreferencesOutput {
+  /**
+   * @maxItems 6
+   */
+  widgets: ("calendar" | "shopping" | "meals" | "letters" | "dates" | "tasks" | "__unknown__")[];
+  seasonal: boolean;
+  heroPath: string;
+  notifications: {
+    events: boolean;
+    letters: boolean;
+    dates: boolean;
+    shopping: boolean;
+    meals: boolean;
+    quietStart: string;
+    quietEnd: string;
+    privatePreview: boolean;
+  };
+}
+export function savePreferences(input: SavePreferencesInput): Promise<SavePreferencesOutput> {
+  return api.post<SavePreferencesOutput>(`/api/public/lifestyle`, input).then((data) => _knownEnums(data, {"props":{"widgets":{"items":{"enum":["calendar","shopping","meals","letters","dates","tasks"]}}}}) as SavePreferencesOutput);
+}
+
+export interface SaveRecipeFeedbackInput {
+  recipeId: string;
+  favorite?: boolean;
+  rating?: number | null;
+  note?: string;
+}
+export interface SaveRecipeFeedbackOutput {
+  recipeId: string;
+  favorite: boolean;
+  rating: number | null;
+  note: string;
+  id: string;
+  userId: string;
+}
+export function saveRecipeFeedback(input: SaveRecipeFeedbackInput): Promise<SaveRecipeFeedbackOutput> {
+  return api.patch<SaveRecipeFeedbackOutput>(`/api/public/lifestyle`, input);
 }
 
 export interface SetBillPaidInput {
@@ -772,6 +1549,60 @@ export interface StartDocumentUploadOutput {
 /** A one-time address the phone sends the file to; the file lands in the household's private folder */
 export function startDocumentUpload(input: StartDocumentUploadInput): Promise<StartDocumentUploadOutput> {
   return api.post<StartDocumentUploadOutput>(`/api/public/documents-upload`, input);
+}
+
+export interface StartMediaUploadInput {
+  parentKind: "letter" | "recipe" | "event" | "shopping" | "date" | "cooking" | "profile";
+  parentId: string;
+  name: string;
+  mimeType: "image/jpeg" | "image/png" | "image/webp" | "image/heic" | "image/heif" | "application/pdf";
+  sizeBytes: number;
+}
+export interface StartMediaUploadOutput {
+  id: string;
+  path: string;
+  uploadUrl: string;
+}
+export function startMediaUpload(input: StartMediaUploadInput): Promise<StartMediaUploadOutput> {
+  return api.post<StartMediaUploadOutput>(`/api/public/media`, input);
+}
+
+export interface SyncShoppingInput {
+  mutationId: string;
+  itemId: string;
+  revision: number;
+  action: "create" | "update" | "delete";
+  payload: {
+    name?: string;
+    quantity?: number;
+    unit?: string;
+    listId?: string;
+    category?: string;
+    note?: string;
+    nameKa?: string;
+    nameSv?: string;
+    link?: string;
+    checked?: boolean;
+  };
+}
+export type _Schema0 =
+  | string
+  | number
+  | boolean
+  | null
+  | _Schema0[]
+  | {
+      [k: string]: _Schema0 | undefined;
+    };
+
+export interface SyncShoppingOutput {
+  state: "applied" | "conflict" | "missing" | "__unknown__";
+  item?: {
+    [k: string]: _Schema0 | undefined;
+  };
+}
+export function syncShopping(input: SyncShoppingInput): Promise<SyncShoppingOutput> {
+  return api.post<SyncShoppingOutput>(`/api/public/shopping-sync`, input).then((data) => _knownEnums(data, {"props":{"state":{"enum":["applied","conflict","missing"]}}}) as SyncShoppingOutput);
 }
 
 export interface UpdateAccountInput {
@@ -830,6 +1661,54 @@ export function updateCategory(input: UpdateCategoryInput): Promise<UpdateCatego
   return api.patch<UpdateCategoryOutput>(`/api/public/categories`, input).then((data) => _knownEnums(data, {"props":{"kind":{"enum":["income","expense"]}}}) as UpdateCategoryOutput);
 }
 
+export interface UpdateCookingInput {
+  recipeId?: string | null;
+  title?: string;
+  step?: number;
+  /**
+   * @maxItems 30
+   */
+  timers?: {
+    id: string;
+    label: string;
+    duration: number;
+    remaining: number;
+    endsAt: number | null;
+    done?: boolean;
+  }[];
+  completedAt?: string | null;
+  rating?: number | null;
+  note?: string;
+  imagePath?: string;
+  id: string;
+}
+export interface UpdateCookingOutput {
+  recipeId: string | null;
+  title: string;
+  step: number;
+  /**
+   * @maxItems 30
+   */
+  timers: {
+    id: string;
+    label: string;
+    duration: number;
+    remaining: number;
+    endsAt: number | null;
+    done: boolean;
+  }[];
+  completedAt: string | null;
+  rating: number | null;
+  note: string;
+  imagePath: string;
+  id: string;
+  userId: string;
+  updatedAt: string;
+}
+export function updateCooking(input: UpdateCookingInput): Promise<UpdateCookingOutput> {
+  return api.patch<UpdateCookingOutput>(`/api/public/cooking`, input);
+}
+
 export interface UpdateDocumentInput {
   name?: string;
   kind?: "receipt" | "warranty" | "other";
@@ -853,6 +1732,16 @@ export function updateDocument(input: UpdateDocumentInput): Promise<UpdateDocume
 
 export interface UpdateEventInput {
   title?: string;
+  endDate?: string | null;
+  allDay?: boolean;
+  assigneeUserId?: string | null;
+  color?: string;
+  mapUrl?: string;
+  reminders?: number[];
+  exceptions?: {
+    [k: string]: string | boolean | number | null | undefined;
+  };
+  createdBy?: string | null;
   category?: string;
   onDate?: string;
   startTime?: string | null;
@@ -868,6 +1757,16 @@ export interface UpdateEventInput {
 export interface UpdateEventOutput {
   id: string;
   title: string;
+  endDate?: string | null;
+  allDay?: boolean;
+  assigneeUserId?: string | null;
+  color?: string;
+  mapUrl?: string;
+  reminders?: number[];
+  exceptions?: {
+    [k: string]: string | boolean | number | null | undefined;
+  };
+  createdBy?: string | null;
   category: string;
   onDate: string;
   startTime: string | null;
@@ -953,6 +1852,74 @@ export function updateHousehold(input: UpdateHouseholdInput = {}): Promise<Updat
   return api.patch<UpdateHouseholdOutput>(`/api/public/household`, input);
 }
 
+export interface UpdateIngredientInput {
+  name?: string;
+  nameKa?: string;
+  nameSv?: string;
+  aliases?: string;
+  substitute?: string;
+  source?: string;
+  id: string;
+}
+export interface UpdateIngredientOutput {
+  name: string;
+  nameKa: string;
+  nameSv: string;
+  aliases: string;
+  substitute: string;
+  source: string;
+  id: string;
+}
+export function updateIngredient(input: UpdateIngredientInput): Promise<UpdateIngredientOutput> {
+  return api.patch<UpdateIngredientOutput>(`/api/public/ingredients`, input);
+}
+
+export interface UpdateLetterInput {
+  recipientId?: string;
+  title?: string;
+  body?: string;
+  stationery?: "ivory" | "sage" | "rose" | "sand";
+  status?: "draft" | "sent";
+  deliverAt?: string | null;
+  id: string;
+}
+export interface UpdateLetterOutput {
+  recipientId: string;
+  title: string;
+  body: string;
+  stationery: "ivory" | "sage" | "rose" | "sand" | "__unknown__";
+  status: "draft" | "sent" | "__unknown__";
+  deliverAt: string | null;
+  id: string;
+  senderId: string;
+  openedAt: string | null;
+  createdAt: string;
+}
+export function updateLetter(input: UpdateLetterInput): Promise<UpdateLetterOutput> {
+  return api.patch<UpdateLetterOutput>(`/api/public/letters`, input).then((data) => _knownEnums(data, {"props":{"stationery":{"enum":["ivory","sage","rose","sand"]},"status":{"enum":["draft","sent"]}}}) as UpdateLetterOutput);
+}
+
+export interface UpdateMealInput {
+  recipeId?: string | null;
+  onDate?: string;
+  slot?: "breakfast" | "lunch" | "dinner" | "dessert";
+  title?: string;
+  servings?: number;
+  id: string;
+}
+export interface UpdateMealOutput {
+  recipeId: string | null;
+  onDate: string;
+  slot: "breakfast" | "lunch" | "dinner" | "dessert" | "__unknown__";
+  title: string;
+  servings: number;
+  id: string;
+  createdAt: string;
+}
+export function updateMeal(input: UpdateMealInput): Promise<UpdateMealOutput> {
+  return api.patch<UpdateMealOutput>(`/api/public/meal-plan`, input).then((data) => _knownEnums(data, {"props":{"slot":{"enum":["breakfast","lunch","dinner","dessert"]}}}) as UpdateMealOutput);
+}
+
 export interface UpdateNoteInput {
   kind?: "shared" | "family";
   title?: string;
@@ -980,6 +1947,108 @@ export interface UpdateProfileOutput {
 }
 export function updateProfile(input: UpdateProfileInput = {}): Promise<UpdateProfileOutput> {
   return api.patch<UpdateProfileOutput>(`/api/public/profile`, input).then((data) => _knownEnums(data, {"props":{"ok":{"enum":[true]}}}) as UpdateProfileOutput);
+}
+
+export interface UpdateRecipeInput {
+  title?: string;
+  titleKa?: string;
+  titleSv?: string;
+  description?: string;
+  cuisine?: string;
+  region?: string;
+  category?: string;
+  difficulty?: "easy" | "medium" | "advanced";
+  servings?: number;
+  prepMinutes?: number;
+  cookMinutes?: number;
+  vegetarian?: boolean;
+  fasting?: boolean;
+  /**
+   * @minItems 1
+   * @maxItems 200
+   */
+  ingredients?: {
+    name: string;
+    nameKa?: string;
+    nameSv?: string;
+    quantity: number;
+    unit: string;
+    scalable?: boolean;
+    optional?: boolean;
+    alternative?: string;
+  }[];
+  /**
+   * @minItems 1
+   * @maxItems 150
+   */
+  steps?: {
+    text: string;
+    minutes?: number;
+  }[];
+  allergens?: string;
+  equipment?: string;
+  sourceUrl?: string;
+  sourceName?: string;
+  verification?: "personal" | "unreviewed" | "source-reviewed" | "tested";
+  verifiedOn?: string | null;
+  imagePath?: string;
+  videoUrl?: string;
+  archived?: boolean;
+  externalId?: string | null;
+  id: string;
+}
+export interface UpdateRecipeOutput {
+  title: string;
+  titleKa: string;
+  titleSv: string;
+  description: string;
+  cuisine: string;
+  region: string;
+  category: string;
+  difficulty: "easy" | "medium" | "advanced" | "__unknown__";
+  servings: number;
+  prepMinutes: number;
+  cookMinutes: number;
+  vegetarian: boolean;
+  fasting: boolean;
+  /**
+   * @minItems 1
+   * @maxItems 200
+   */
+  ingredients: {
+    name: string;
+    nameKa: string;
+    nameSv: string;
+    quantity: number;
+    unit: string;
+    scalable: boolean;
+    optional: boolean;
+    alternative: string;
+  }[];
+  /**
+   * @minItems 1
+   * @maxItems 150
+   */
+  steps: {
+    text: string;
+    minutes: number;
+  }[];
+  allergens: string;
+  equipment: string;
+  sourceUrl: string;
+  sourceName: string;
+  verification: "personal" | "unreviewed" | "source-reviewed" | "tested" | "__unknown__";
+  verifiedOn: string | null;
+  imagePath: string;
+  videoUrl: string;
+  archived: boolean;
+  externalId: string | null;
+  id: string;
+  createdBy: string;
+  createdAt: string;
+}
+export function updateRecipe(input: UpdateRecipeInput): Promise<UpdateRecipeOutput> {
+  return api.patch<UpdateRecipeOutput>(`/api/public/recipes`, input).then((data) => _knownEnums(data, {"props":{"difficulty":{"enum":["easy","medium","advanced"]},"verification":{"enum":["personal","unreviewed","source-reviewed","tested"]}}}) as UpdateRecipeOutput);
 }
 
 export interface UpdateRecurringInput {
@@ -1012,12 +2081,41 @@ export function updateRecurring(input: UpdateRecurringInput): Promise<UpdateRecu
   return api.patch<UpdateRecurringOutput>(`/api/public/recurring`, input).then((data) => _knownEnums(data, {"props":{"kind":{"enum":["income","expense","bill"]},"frequency":{"enum":["weekly","monthly","yearly"]},"scope":{"enum":["shared","personal"]}}}) as UpdateRecurringOutput);
 }
 
+export interface UpdateSavedLinkInput {
+  title?: string;
+  url?: string;
+  category?: string;
+  note?: string;
+  id: string;
+}
+export interface UpdateSavedLinkOutput {
+  title: string;
+  url: string;
+  category: string;
+  note: string;
+  id: string;
+  createdBy: string;
+  createdAt: string;
+}
+export function updateSavedLink(input: UpdateSavedLinkInput): Promise<UpdateSavedLinkOutput> {
+  return api.patch<UpdateSavedLinkOutput>(`/api/public/saved-links`, input);
+}
+
 export interface UpdateShoppingItemInput {
   listId?: string;
   name?: string;
   quantity?: number;
   category?: string;
   priceMinor?: number | null;
+  unit?: string;
+  nameKa?: string;
+  nameSv?: string;
+  note?: string;
+  link?: string;
+  createdBy?: string | null;
+  purchasedBy?: string | null;
+  position?: number;
+  revision?: number;
   id: string;
   checked?: boolean;
 }
@@ -1028,6 +2126,15 @@ export interface UpdateShoppingItemOutput {
   quantity: number;
   category: string;
   priceMinor: number | null;
+  unit?: string;
+  nameKa?: string;
+  nameSv?: string;
+  note?: string;
+  link?: string;
+  createdBy?: string | null;
+  purchasedBy?: string | null;
+  position?: number;
+  revision?: number;
   checkedAt: string | null;
   createdAt: string;
 }
@@ -1037,12 +2144,18 @@ export function updateShoppingItem(input: UpdateShoppingItemInput): Promise<Upda
 
 export interface UpdateShoppingListInput {
   name?: string;
+  archived?: boolean;
+  position?: number;
+  store?: string;
   id: string;
 }
 export interface UpdateShoppingListOutput {
   id: string;
   name: string;
   systemKey: string | null;
+  archived?: boolean;
+  position?: number;
+  store?: string;
 }
 export function updateShoppingList(input: UpdateShoppingListInput): Promise<UpdateShoppingListOutput> {
   return api.patch<UpdateShoppingListOutput>(`/api/public/shopping-lists`, input);

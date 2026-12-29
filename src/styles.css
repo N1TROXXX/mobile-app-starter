@@ -32,8 +32,8 @@
  */
 
 @theme inline {
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Fraunces", "Noto Sans Georgian", Georgia, serif;
+  --font-sans: "DM Sans", "Noto Sans Georgian", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -41,6 +41,11 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  --color-sage: var(--sage);
+  --color-sand: var(--sand);
+  --color-rose: var(--rose);
+  --color-hero-ink: var(--hero-ink);
+  --color-hero-scrim: var(--hero-scrim);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -77,14 +82,15 @@
 }
 
 :root {
+  --sage: oklch(0.69 0.043 137); --sand: oklch(0.825 0.044 76); --rose: oklch(0.697 0.071 20); --hero-ink: oklch(0.965 0.013 86); --hero-scrim: oklch(0.21 0.024 153);
   --radius: 0.625rem;
-  --background: oklch(0.961 0.011 83);
+  --background: oklch(0.963 0.013 86);
   --foreground: oklch(0.29 0.018 151);
   --card: oklch(0.987 0.007 83);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.436 0.064 155);
+  --primary: oklch(0.345 0.034 161);
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.918 0.019 89);
   --secondary-foreground: var(--foreground);
@@ -113,6 +119,7 @@
 }
 
 .dark {
+  --sage: oklch(0.46 0.035 137); --sand: oklch(0.39 0.024 76); --rose: oklch(0.44 0.044 20);
   color-scheme: dark;
   --background: oklch(0.208 0.015 151);
   --foreground: oklch(0.955 0.009 120);
@@ -160,3 +167,6 @@
 }
 
 @layer base { body { font-family: var(--font-sans); } button, a, input { -webkit-tap-highlight-color: transparent; } }
+
+@layer base { :lang(ka) { font-family: "Noto Sans Georgian", sans-serif; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

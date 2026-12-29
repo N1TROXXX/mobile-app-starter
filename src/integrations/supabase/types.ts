@@ -47,6 +47,54 @@ export type Database = {
           },
         ]
       }
+      attachments: {
+        Row: {
+          created_at: string
+          created_by: string
+          household_id: string
+          id: string
+          mime_type: string
+          name: string
+          parent_id: string
+          parent_kind: string
+          path: string
+          size_bytes: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          household_id?: string
+          id?: string
+          mime_type: string
+          name: string
+          parent_id: string
+          parent_kind: string
+          path: string
+          size_bytes: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          household_id?: string
+          id?: string
+          mime_type?: string
+          name?: string
+          parent_id?: string
+          parent_kind?: string
+          path?: string
+          size_bytes?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "attachments_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       authorized_adults: {
         Row: {
           email: string
@@ -181,6 +229,67 @@ export type Database = {
           },
         ]
       }
+      cooking_history: {
+        Row: {
+          completed_at: string | null
+          household_id: string
+          id: string
+          image_path: string
+          note: string
+          rating: number | null
+          recipe_id: string | null
+          step: number
+          timers: NonNullable<Json>
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          household_id?: string
+          id?: string
+          image_path?: string
+          note?: string
+          rating?: number | null
+          recipe_id?: string | null
+          step?: number
+          timers?: NonNullable<Json>
+          title: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          completed_at?: string | null
+          household_id?: string
+          id?: string
+          image_path?: string
+          note?: string
+          rating?: number | null
+          recipe_id?: string | null
+          step?: number
+          timers?: NonNullable<Json>
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cooking_history_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cooking_history_recipe_id_fkey"
+            columns: ["recipe_id"]
+            isOneToOne: false
+            referencedRelation: "recipes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       documents: {
         Row: {
           created_at: string
@@ -229,52 +338,119 @@ export type Database = {
           },
         ]
       }
+      event_comments: {
+        Row: {
+          body: string
+          created_at: string
+          event_id: string
+          household_id: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          event_id: string
+          household_id?: string
+          id?: string
+          user_id?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          event_id?: string
+          household_id?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_comments_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_comments_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       events: {
         Row: {
+          all_day: boolean
+          assignee_user_id: string | null
           category: string
+          color: string
           created_at: string
+          created_by: string | null
+          end_date: string | null
           end_time: string | null
+          exceptions: NonNullable<Json>
           household_id: string
           id: string
           location: string
+          map_url: string
           notes: string
           on_date: string
           owner_user_id: string | null
           recur_until: string | null
           recurrence: string
+          reminders: number[]
           scope: string
           start_time: string | null
           title: string
         }
         ComputedFields: never
         Insert: {
+          all_day?: boolean
+          assignee_user_id?: string | null
           category?: string
+          color?: string
           created_at?: string
+          created_by?: string | null
+          end_date?: string | null
           end_time?: string | null
+          exceptions?: NonNullable<Json>
           household_id?: string
           id?: string
           location?: string
+          map_url?: string
           notes?: string
           on_date: string
           owner_user_id?: string | null
           recur_until?: string | null
           recurrence?: string
+          reminders?: number[]
           scope?: string
           start_time?: string | null
           title: string
         }
         Update: {
+          all_day?: boolean
+          assignee_user_id?: string | null
           category?: string
+          color?: string
           created_at?: string
+          created_by?: string | null
+          end_date?: string | null
           end_time?: string | null
+          exceptions?: NonNullable<Json>
           household_id?: string
           id?: string
           location?: string
+          map_url?: string
           notes?: string
           on_date?: string
           owner_user_id?: string | null
           recur_until?: string | null
           recurrence?: string
+          reminders?: number[]
           scope?: string
           start_time?: string | null
           title?: string
@@ -462,6 +638,148 @@ export type Database = {
         }
         Relationships: []
       }
+      ingredients: {
+        Row: {
+          aliases: string
+          household_id: string
+          id: string
+          name: string
+          name_ka: string
+          name_sv: string
+          source: string
+          substitute: string
+        }
+        ComputedFields: never
+        Insert: {
+          aliases?: string
+          household_id?: string
+          id?: string
+          name: string
+          name_ka?: string
+          name_sv?: string
+          source?: string
+          substitute?: string
+        }
+        Update: {
+          aliases?: string
+          household_id?: string
+          id?: string
+          name?: string
+          name_ka?: string
+          name_sv?: string
+          source?: string
+          substitute?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ingredients_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      letters: {
+        Row: {
+          body: string
+          created_at: string
+          deliver_at: string | null
+          household_id: string
+          id: string
+          opened_at: string | null
+          recipient_id: string
+          sender_id: string
+          stationery: string
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string
+          created_at?: string
+          deliver_at?: string | null
+          household_id?: string
+          id?: string
+          opened_at?: string | null
+          recipient_id: string
+          sender_id?: string
+          stationery?: string
+          status?: string
+          title?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          deliver_at?: string | null
+          household_id?: string
+          id?: string
+          opened_at?: string | null
+          recipient_id?: string
+          sender_id?: string
+          stationery?: string
+          status?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "letters_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      meal_plan_items: {
+        Row: {
+          created_at: string
+          household_id: string
+          id: string
+          on_date: string
+          recipe_id: string | null
+          servings: number
+          slot: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          household_id?: string
+          id?: string
+          on_date: string
+          recipe_id?: string | null
+          servings?: number
+          slot?: string
+          title?: string
+        }
+        Update: {
+          created_at?: string
+          household_id?: string
+          id?: string
+          on_date?: string
+          recipe_id?: string | null
+          servings?: number
+          slot?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "meal_plan_items_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "meal_plan_items_recipe_id_fkey"
+            columns: ["recipe_id"]
+            isOneToOne: false
+            referencedRelation: "recipes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notes: {
         Row: {
           body: string
@@ -501,6 +819,51 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          available_at: string
+          created_at: string
+          household_id: string
+          id: string
+          kind: string
+          read_at: string | null
+          reference_id: string | null
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          available_at?: string
+          created_at?: string
+          household_id?: string
+          id?: string
+          kind: string
+          read_at?: string | null
+          reference_id?: string | null
+          title?: string
+          user_id: string
+        }
+        Update: {
+          available_at?: string
+          created_at?: string
+          household_id?: string
+          id?: string
+          kind?: string
+          read_at?: string | null
+          reference_id?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -525,6 +888,157 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      recipe_feedback: {
+        Row: {
+          favorite: boolean
+          household_id: string
+          id: string
+          note: string
+          rating: number | null
+          recipe_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          favorite?: boolean
+          household_id?: string
+          id?: string
+          note?: string
+          rating?: number | null
+          recipe_id: string
+          user_id?: string
+        }
+        Update: {
+          favorite?: boolean
+          household_id?: string
+          id?: string
+          note?: string
+          rating?: number | null
+          recipe_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recipe_feedback_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recipe_feedback_recipe_id_fkey"
+            columns: ["recipe_id"]
+            isOneToOne: false
+            referencedRelation: "recipes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recipes: {
+        Row: {
+          allergens: string
+          archived: boolean
+          category: string
+          cook_minutes: number
+          created_at: string
+          created_by: string
+          cuisine: string
+          description: string
+          difficulty: string
+          equipment: string
+          external_id: string | null
+          fasting: boolean
+          household_id: string
+          id: string
+          image_path: string
+          ingredients: NonNullable<Json>
+          prep_minutes: number
+          region: string
+          servings: number
+          source_name: string
+          source_url: string
+          steps: NonNullable<Json>
+          title: string
+          title_ka: string
+          title_sv: string
+          vegetarian: boolean
+          verification: string
+          verified_on: string | null
+          video_url: string
+        }
+        ComputedFields: never
+        Insert: {
+          allergens?: string
+          archived?: boolean
+          category?: string
+          cook_minutes?: number
+          created_at?: string
+          created_by?: string
+          cuisine?: string
+          description?: string
+          difficulty?: string
+          equipment?: string
+          external_id?: string | null
+          fasting?: boolean
+          household_id?: string
+          id?: string
+          image_path?: string
+          ingredients?: NonNullable<Json>
+          prep_minutes?: number
+          region?: string
+          servings?: number
+          source_name?: string
+          source_url?: string
+          steps?: NonNullable<Json>
+          title: string
+          title_ka?: string
+          title_sv?: string
+          vegetarian?: boolean
+          verification?: string
+          verified_on?: string | null
+          video_url?: string
+        }
+        Update: {
+          allergens?: string
+          archived?: boolean
+          category?: string
+          cook_minutes?: number
+          created_at?: string
+          created_by?: string
+          cuisine?: string
+          description?: string
+          difficulty?: string
+          equipment?: string
+          external_id?: string | null
+          fasting?: boolean
+          household_id?: string
+          id?: string
+          image_path?: string
+          ingredients?: NonNullable<Json>
+          prep_minutes?: number
+          region?: string
+          servings?: number
+          source_name?: string
+          source_url?: string
+          steps?: NonNullable<Json>
+          title?: string
+          title_ka?: string
+          title_sv?: string
+          vegetarian?: boolean
+          verification?: string
+          verified_on?: string | null
+          video_url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recipes_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       recurring_rules: {
         Row: {
@@ -597,6 +1111,48 @@ export type Database = {
           },
         ]
       }
+      saved_links: {
+        Row: {
+          category: string
+          created_at: string
+          created_by: string
+          household_id: string
+          id: string
+          note: string
+          title: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          created_at?: string
+          created_by?: string
+          household_id?: string
+          id?: string
+          note?: string
+          title: string
+          url: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          created_by?: string
+          household_id?: string
+          id?: string
+          note?: string
+          title?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_links_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       savings_goals: {
         Row: {
           created_at: string
@@ -636,40 +1192,116 @@ export type Database = {
           },
         ]
       }
+      shopping_history: {
+        Row: {
+          household_id: string
+          id: string
+          item_id: string | null
+          name: string
+          purchased_at: string
+          purchased_by: string
+          quantity: number
+          unit: string
+        }
+        ComputedFields: never
+        Insert: {
+          household_id?: string
+          id?: string
+          item_id?: string | null
+          name: string
+          purchased_at?: string
+          purchased_by?: string
+          quantity: number
+          unit?: string
+        }
+        Update: {
+          household_id?: string
+          id?: string
+          item_id?: string | null
+          name?: string
+          purchased_at?: string
+          purchased_by?: string
+          quantity?: number
+          unit?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shopping_history_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shopping_history_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "shopping_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       shopping_items: {
         Row: {
           category: string
           checked_at: string | null
           created_at: string
+          created_by: string | null
           household_id: string
           id: string
+          link: string
           list_id: string
           name: string
+          name_ka: string
+          name_sv: string
+          note: string
+          position: number
           price_minor: number | null
+          purchased_by: string | null
           quantity: number
+          revision: number
+          unit: string
         }
         ComputedFields: never
         Insert: {
           category?: string
           checked_at?: string | null
           created_at?: string
+          created_by?: string | null
           household_id?: string
           id?: string
+          link?: string
           list_id: string
           name: string
+          name_ka?: string
+          name_sv?: string
+          note?: string
+          position?: number
           price_minor?: number | null
+          purchased_by?: string | null
           quantity?: number
+          revision?: number
+          unit?: string
         }
         Update: {
           category?: string
           checked_at?: string | null
           created_at?: string
+          created_by?: string | null
           household_id?: string
           id?: string
+          link?: string
           list_id?: string
           name?: string
+          name_ka?: string
+          name_sv?: string
+          note?: string
+          position?: number
           price_minor?: number | null
+          purchased_by?: string | null
           quantity?: number
+          revision?: number
+          unit?: string
         }
         Relationships: [
           {
@@ -690,30 +1322,72 @@ export type Database = {
       }
       shopping_lists: {
         Row: {
+          archived: boolean
           created_at: string
           household_id: string
           id: string
           name: string
+          position: number
+          store: string
           system_key: string | null
         }
         ComputedFields: never
         Insert: {
+          archived?: boolean
           created_at?: string
           household_id?: string
           id?: string
           name?: string
+          position?: number
+          store?: string
           system_key?: string | null
         }
         Update: {
+          archived?: boolean
           created_at?: string
           household_id?: string
           id?: string
           name?: string
+          position?: number
+          store?: string
           system_key?: string | null
         }
         Relationships: [
           {
             foreignKeyName: "shopping_lists_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shopping_mutations: {
+        Row: {
+          created_at: string
+          household_id: string
+          id: string
+          result: NonNullable<Json>
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          household_id?: string
+          id: string
+          result: NonNullable<Json>
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          household_id?: string
+          id?: string
+          result?: NonNullable<Json>
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shopping_mutations_household_id_fkey"
             columns: ["household_id"]
             isOneToOne: false
             referencedRelation: "households"
@@ -912,11 +1586,60 @@ export type Database = {
           },
         ]
       }
+      user_preferences: {
+        Row: {
+          hero_path: string
+          household_id: string
+          notifications: NonNullable<Json>
+          seasonal: boolean
+          updated_at: string
+          user_id: string
+          widgets: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          hero_path?: string
+          household_id?: string
+          notifications?: NonNullable<Json>
+          seasonal?: boolean
+          updated_at?: string
+          user_id?: string
+          widgets?: NonNullable<Json>
+        }
+        Update: {
+          hero_path?: string
+          household_id?: string
+          notifications?: NonNullable<Json>
+          seasonal?: boolean
+          updated_at?: string
+          user_id?: string
+          widgets?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_preferences_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      apply_shopping_mutation: {
+        Args: {
+          action: string
+          expected_revision: number
+          item_id: string
+          mutation_id: string
+          payload: Json
+        }
+        Returns: Json
+      }
       complete_task: {
         Args: { p_done: boolean; p_id: string; p_today: string }
         Returns: {
@@ -946,6 +1669,10 @@ export type Database = {
       }
       materialize_recurring: { Args: { p_today: string }; Returns: number }
       my_household_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
+      parent_access: {
+        Args: { kind: string; parent: string }
+        Returns: boolean
+      }
       pay_bill: {
         Args: { p_id: string; p_paid_on: string }
         Returns: {

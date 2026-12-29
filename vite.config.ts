@@ -9,10 +9,11 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+import { VitePWA } from "vite-plugin-pwa";
 import { apiContractPlugin } from "./scripts/api-contract";
 
 export default defineConfig({
-  vite: { plugins: [apiContractPlugin()] },
+  vite: { plugins: [apiContractPlugin(),VitePWA({outDir:"dist/client",injectRegister:null,registerType:"prompt",manifest:false,devOptions:{enabled:false},includeAssets:["offline.html","icon-192.png","icon-512.png","favicon.svg"],workbox:{navigateFallback:null,globPatterns:["**/*.{js,css,woff2,png,svg,html}"],runtimeCaching:[{urlPattern:({request,url})=>request.mode==="navigate"&&!url.pathname.startsWith("/api/")&&!url.pathname.startsWith("/~oauth"),handler:"NetworkFirst"},{urlPattern:({url})=>url.origin===self.location.origin&&url.pathname.startsWith("/assets/"),handler:"CacheFirst"}],skipWaiting:false,clientsClaim:true}})] },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

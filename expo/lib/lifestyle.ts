@@ -1,0 +1,2 @@
+import {useEffect,useState,useCallback} from 'react';import {getLifestyle,type GetLifestyleOutput} from './api.gen';import {useStore} from './store';
+export function useLifestyle(){const {snap}=useStore();const [data,setData]=useState<GetLifestyleOutput|null>(null),[error,setError]=useState(false);const refresh=useCallback(async()=>{try{setData(await getLifestyle());setError(false);}catch{setError(true);}},[]);useEffect(()=>{if(snap)void refresh();else setData(null);},[snap,refresh]);return {data,error,refresh};}

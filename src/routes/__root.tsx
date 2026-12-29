@@ -10,6 +10,8 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import {PWAUpdate} from "@/lib/lifestyle/pwa";
+import { LifestyleProvider } from "@/lib/lifestyle/store";
 import { Provider } from "@/lib/household/store";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -84,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      {name:"theme-color",content:"#2F5D43"},
+      {name:"theme-color",content:"#263F35"},
       { title: "OurHome" },
       { name: "description", content: "Your private household, in one quiet place." },
       { name: "author", content: "Lovable" },
@@ -99,10 +101,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      {rel:"icon",href:"/favicon.png",type:"image/png"},
+      {rel:"icon",href:"/favicon.svg",type:"image/svg+xml"},
       {rel:"apple-touch-icon",href:"/app-icon.png"},
       {rel:"manifest",href:"/manifest.webmanifest"},
-      {rel:"stylesheet",href:"https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;500;600&display=swap"},
+      {rel:"stylesheet",href:"https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@400;500;600&display=swap"},
     ],
   }),
   shellComponent: RootShell,
@@ -130,8 +132,8 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Provider><Outlet /><Toaster /></Provider> breaks all child routes. */}
-      <Provider><Outlet /><Toaster /></Provider>
+      {/* Required: nested routes render here. Removing <Provider><LifestyleProvider><PWAUpdate/><Outlet /><Toaster /></LifestyleProvider></Provider> breaks all child routes. */}
+      <Provider><LifestyleProvider><PWAUpdate/><Outlet /><Toaster /></LifestyleProvider></Provider>
     </QueryClientProvider>
   );
 }

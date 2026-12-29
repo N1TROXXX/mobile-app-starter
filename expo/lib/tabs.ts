@@ -6,10 +6,10 @@ import { palette } from "./theme";
 // The app's places, most used first. Both tab layouts map over this list.
 export const tabs: { name: string; title: Key; sf: { default: SFSymbol; selected: SFSymbol }; md: AndroidSymbol }[] = [
   { name: "index", title: "home", sf: { default: "house", selected: "house.fill" }, md: "home" },
-  { name: "money", title: "money", sf: { default: "creditcard", selected: "creditcard.fill" }, md: "account_balance_wallet" },
   { name: "shopping", title: "shopping", sf: { default: "cart", selected: "cart.fill" }, md: "shopping_cart" },
+  { name: "kitchen", title: "kitchen", sf: { default: "fork.knife", selected: "fork.knife" }, md: "restaurant" },
   { name: "calendar", title: "calendar", sf: { default: "calendar", selected: "calendar" }, md: "calendar_today" },
-  { name: "tasks", title: "tasks", sf: { default: "checklist", selected: "checklist" }, md: "checklist" },
+  { name: "more", title: "more", sf: { default: "ellipsis.circle", selected: "ellipsis.circle.fill" }, md: "more_horiz" },
 ];
 export const accent = palette.light.primary;
 export const accentDark = palette.dark.primary;

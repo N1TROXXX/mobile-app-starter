@@ -13,8 +13,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as DocumentsRouteImport } from './routes/documents'
 import { Route as FamilyRouteImport } from './routes/family'
+import { Route as KitchenRouteImport } from './routes/kitchen'
+import { Route as LettersRouteImport } from './routes/letters'
 import { Route as MoneyRouteImport } from './routes/money'
+import { Route as MoreRouteImport } from './routes/more'
+import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SavedLinksRouteImport } from './routes/saved-links'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ShoppingRouteImport } from './routes/shopping'
 import { Route as TasksRouteImport } from './routes/tasks'
@@ -23,20 +28,32 @@ import { Route as ApiPublicAppLinksRouteImport } from './routes/api/public/app-l
 import { Route as ApiPublicBillsRouteImport } from './routes/api/public/bills'
 import { Route as ApiPublicBillsPayRouteImport } from './routes/api/public/bills-pay'
 import { Route as ApiPublicCategoriesRouteImport } from './routes/api/public/categories'
+import { Route as ApiPublicCookingRouteImport } from './routes/api/public/cooking'
 import { Route as ApiPublicDocumentsRouteImport } from './routes/api/public/documents'
 import { Route as ApiPublicDocumentsUploadRouteImport } from './routes/api/public/documents-upload'
+import { Route as ApiPublicEventCommentsRouteImport } from './routes/api/public/event-comments'
 import { Route as ApiPublicEventsRouteImport } from './routes/api/public/events'
 import { Route as ApiPublicFamilyDatesRouteImport } from './routes/api/public/family-dates'
 import { Route as ApiPublicFamilyMembersRouteImport } from './routes/api/public/family-members'
 import { Route as ApiPublicGoalsRouteImport } from './routes/api/public/goals'
 import { Route as ApiPublicHouseholdRouteImport } from './routes/api/public/household'
+import { Route as ApiPublicIngredientsRouteImport } from './routes/api/public/ingredients'
 import { Route as ApiPublicInvitesRouteImport } from './routes/api/public/invites'
+import { Route as ApiPublicLetterOpenRouteImport } from './routes/api/public/letter-open'
+import { Route as ApiPublicLettersRouteImport } from './routes/api/public/letters'
+import { Route as ApiPublicLifestyleRouteImport } from './routes/api/public/lifestyle'
+import { Route as ApiPublicMealPlanRouteImport } from './routes/api/public/meal-plan'
+import { Route as ApiPublicMediaRouteImport } from './routes/api/public/media'
 import { Route as ApiPublicNotesRouteImport } from './routes/api/public/notes'
+import { Route as ApiPublicNotificationReadRouteImport } from './routes/api/public/notification-read'
 import { Route as ApiPublicProfileRouteImport } from './routes/api/public/profile'
+import { Route as ApiPublicRecipesRouteImport } from './routes/api/public/recipes'
 import { Route as ApiPublicRecurringRouteImport } from './routes/api/public/recurring'
+import { Route as ApiPublicSavedLinksRouteImport } from './routes/api/public/saved-links'
 import { Route as ApiPublicShoppingClearRouteImport } from './routes/api/public/shopping-clear'
 import { Route as ApiPublicShoppingItemsRouteImport } from './routes/api/public/shopping-items'
 import { Route as ApiPublicShoppingListsRouteImport } from './routes/api/public/shopping-lists'
+import { Route as ApiPublicShoppingSyncRouteImport } from './routes/api/public/shopping-sync'
 import { Route as ApiPublicTasksRouteImport } from './routes/api/public/tasks'
 import { Route as ApiPublicTasksDoneRouteImport } from './routes/api/public/tasks-done'
 import { Route as ApiPublicTransactionsRouteImport } from './routes/api/public/transactions'
@@ -63,14 +80,39 @@ const FamilyRoute = FamilyRouteImport.update({
   path: '/family',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KitchenRoute = KitchenRouteImport.update({
+  id: '/kitchen',
+  path: '/kitchen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LettersRoute = LettersRouteImport.update({
+  id: '/letters',
+  path: '/letters',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MoneyRoute = MoneyRouteImport.update({
   id: '/money',
   path: '/money',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MoreRoute = MoreRouteImport.update({
+  id: '/more',
+  path: '/more',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavedLinksRoute = SavedLinksRouteImport.update({
+  id: '/saved-links',
+  path: '/saved-links',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -113,6 +155,11 @@ const ApiPublicCategoriesRoute = ApiPublicCategoriesRouteImport.update({
   path: '/api/public/categories',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCookingRoute = ApiPublicCookingRouteImport.update({
+  id: '/api/public/cooking',
+  path: '/api/public/cooking',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicDocumentsRoute = ApiPublicDocumentsRouteImport.update({
   id: '/api/public/documents',
   path: '/api/public/documents',
@@ -124,6 +171,11 @@ const ApiPublicDocumentsUploadRoute =
     path: '/api/public/documents-upload',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicEventCommentsRoute = ApiPublicEventCommentsRouteImport.update({
+  id: '/api/public/event-comments',
+  path: '/api/public/event-comments',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicEventsRoute = ApiPublicEventsRouteImport.update({
   id: '/api/public/events',
   path: '/api/public/events',
@@ -149,9 +201,39 @@ const ApiPublicHouseholdRoute = ApiPublicHouseholdRouteImport.update({
   path: '/api/public/household',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicIngredientsRoute = ApiPublicIngredientsRouteImport.update({
+  id: '/api/public/ingredients',
+  path: '/api/public/ingredients',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicInvitesRoute = ApiPublicInvitesRouteImport.update({
   id: '/api/public/invites',
   path: '/api/public/invites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLetterOpenRoute = ApiPublicLetterOpenRouteImport.update({
+  id: '/api/public/letter-open',
+  path: '/api/public/letter-open',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLettersRoute = ApiPublicLettersRouteImport.update({
+  id: '/api/public/letters',
+  path: '/api/public/letters',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLifestyleRoute = ApiPublicLifestyleRouteImport.update({
+  id: '/api/public/lifestyle',
+  path: '/api/public/lifestyle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMealPlanRoute = ApiPublicMealPlanRouteImport.update({
+  id: '/api/public/meal-plan',
+  path: '/api/public/meal-plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMediaRoute = ApiPublicMediaRouteImport.update({
+  id: '/api/public/media',
+  path: '/api/public/media',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicNotesRoute = ApiPublicNotesRouteImport.update({
@@ -159,14 +241,30 @@ const ApiPublicNotesRoute = ApiPublicNotesRouteImport.update({
   path: '/api/public/notes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicNotificationReadRoute =
+  ApiPublicNotificationReadRouteImport.update({
+    id: '/api/public/notification-read',
+    path: '/api/public/notification-read',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicProfileRoute = ApiPublicProfileRouteImport.update({
   id: '/api/public/profile',
   path: '/api/public/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicRecipesRoute = ApiPublicRecipesRouteImport.update({
+  id: '/api/public/recipes',
+  path: '/api/public/recipes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicRecurringRoute = ApiPublicRecurringRouteImport.update({
   id: '/api/public/recurring',
   path: '/api/public/recurring',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSavedLinksRoute = ApiPublicSavedLinksRouteImport.update({
+  id: '/api/public/saved-links',
+  path: '/api/public/saved-links',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicShoppingClearRoute = ApiPublicShoppingClearRouteImport.update({
@@ -182,6 +280,11 @@ const ApiPublicShoppingItemsRoute = ApiPublicShoppingItemsRouteImport.update({
 const ApiPublicShoppingListsRoute = ApiPublicShoppingListsRouteImport.update({
   id: '/api/public/shopping-lists',
   path: '/api/public/shopping-lists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicShoppingSyncRoute = ApiPublicShoppingSyncRouteImport.update({
+  id: '/api/public/shopping-sync',
+  path: '/api/public/shopping-sync',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicTasksRoute = ApiPublicTasksRouteImport.update({
@@ -216,8 +319,13 @@ export interface FileRoutesByFullPath {
   '/calendar': typeof CalendarRoute
   '/documents': typeof DocumentsRoute
   '/family': typeof FamilyRoute
+  '/kitchen': typeof KitchenRoute
+  '/letters': typeof LettersRoute
   '/money': typeof MoneyRoute
+  '/more': typeof MoreRoute
+  '/notifications': typeof NotificationsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/saved-links': typeof SavedLinksRoute
   '/settings': typeof SettingsRoute
   '/shopping': typeof ShoppingRoute
   '/tasks': typeof TasksRoute
@@ -226,20 +334,32 @@ export interface FileRoutesByFullPath {
   '/api/public/bills': typeof ApiPublicBillsRoute
   '/api/public/bills-pay': typeof ApiPublicBillsPayRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
+  '/api/public/cooking': typeof ApiPublicCookingRoute
   '/api/public/documents': typeof ApiPublicDocumentsRoute
   '/api/public/documents-upload': typeof ApiPublicDocumentsUploadRoute
+  '/api/public/event-comments': typeof ApiPublicEventCommentsRoute
   '/api/public/events': typeof ApiPublicEventsRoute
   '/api/public/family-dates': typeof ApiPublicFamilyDatesRoute
   '/api/public/family-members': typeof ApiPublicFamilyMembersRoute
   '/api/public/goals': typeof ApiPublicGoalsRoute
   '/api/public/household': typeof ApiPublicHouseholdRoute
+  '/api/public/ingredients': typeof ApiPublicIngredientsRoute
   '/api/public/invites': typeof ApiPublicInvitesRoute
+  '/api/public/letter-open': typeof ApiPublicLetterOpenRoute
+  '/api/public/letters': typeof ApiPublicLettersRoute
+  '/api/public/lifestyle': typeof ApiPublicLifestyleRoute
+  '/api/public/meal-plan': typeof ApiPublicMealPlanRoute
+  '/api/public/media': typeof ApiPublicMediaRoute
   '/api/public/notes': typeof ApiPublicNotesRoute
+  '/api/public/notification-read': typeof ApiPublicNotificationReadRoute
   '/api/public/profile': typeof ApiPublicProfileRoute
+  '/api/public/recipes': typeof ApiPublicRecipesRoute
   '/api/public/recurring': typeof ApiPublicRecurringRoute
+  '/api/public/saved-links': typeof ApiPublicSavedLinksRoute
   '/api/public/shopping-clear': typeof ApiPublicShoppingClearRoute
   '/api/public/shopping-items': typeof ApiPublicShoppingItemsRoute
   '/api/public/shopping-lists': typeof ApiPublicShoppingListsRoute
+  '/api/public/shopping-sync': typeof ApiPublicShoppingSyncRoute
   '/api/public/tasks': typeof ApiPublicTasksRoute
   '/api/public/tasks-done': typeof ApiPublicTasksDoneRoute
   '/api/public/transactions': typeof ApiPublicTransactionsRoute
@@ -251,8 +371,13 @@ export interface FileRoutesByTo {
   '/calendar': typeof CalendarRoute
   '/documents': typeof DocumentsRoute
   '/family': typeof FamilyRoute
+  '/kitchen': typeof KitchenRoute
+  '/letters': typeof LettersRoute
   '/money': typeof MoneyRoute
+  '/more': typeof MoreRoute
+  '/notifications': typeof NotificationsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/saved-links': typeof SavedLinksRoute
   '/settings': typeof SettingsRoute
   '/shopping': typeof ShoppingRoute
   '/tasks': typeof TasksRoute
@@ -261,20 +386,32 @@ export interface FileRoutesByTo {
   '/api/public/bills': typeof ApiPublicBillsRoute
   '/api/public/bills-pay': typeof ApiPublicBillsPayRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
+  '/api/public/cooking': typeof ApiPublicCookingRoute
   '/api/public/documents': typeof ApiPublicDocumentsRoute
   '/api/public/documents-upload': typeof ApiPublicDocumentsUploadRoute
+  '/api/public/event-comments': typeof ApiPublicEventCommentsRoute
   '/api/public/events': typeof ApiPublicEventsRoute
   '/api/public/family-dates': typeof ApiPublicFamilyDatesRoute
   '/api/public/family-members': typeof ApiPublicFamilyMembersRoute
   '/api/public/goals': typeof ApiPublicGoalsRoute
   '/api/public/household': typeof ApiPublicHouseholdRoute
+  '/api/public/ingredients': typeof ApiPublicIngredientsRoute
   '/api/public/invites': typeof ApiPublicInvitesRoute
+  '/api/public/letter-open': typeof ApiPublicLetterOpenRoute
+  '/api/public/letters': typeof ApiPublicLettersRoute
+  '/api/public/lifestyle': typeof ApiPublicLifestyleRoute
+  '/api/public/meal-plan': typeof ApiPublicMealPlanRoute
+  '/api/public/media': typeof ApiPublicMediaRoute
   '/api/public/notes': typeof ApiPublicNotesRoute
+  '/api/public/notification-read': typeof ApiPublicNotificationReadRoute
   '/api/public/profile': typeof ApiPublicProfileRoute
+  '/api/public/recipes': typeof ApiPublicRecipesRoute
   '/api/public/recurring': typeof ApiPublicRecurringRoute
+  '/api/public/saved-links': typeof ApiPublicSavedLinksRoute
   '/api/public/shopping-clear': typeof ApiPublicShoppingClearRoute
   '/api/public/shopping-items': typeof ApiPublicShoppingItemsRoute
   '/api/public/shopping-lists': typeof ApiPublicShoppingListsRoute
+  '/api/public/shopping-sync': typeof ApiPublicShoppingSyncRoute
   '/api/public/tasks': typeof ApiPublicTasksRoute
   '/api/public/tasks-done': typeof ApiPublicTasksDoneRoute
   '/api/public/transactions': typeof ApiPublicTransactionsRoute
@@ -287,8 +424,13 @@ export interface FileRoutesById {
   '/calendar': typeof CalendarRoute
   '/documents': typeof DocumentsRoute
   '/family': typeof FamilyRoute
+  '/kitchen': typeof KitchenRoute
+  '/letters': typeof LettersRoute
   '/money': typeof MoneyRoute
+  '/more': typeof MoreRoute
+  '/notifications': typeof NotificationsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/saved-links': typeof SavedLinksRoute
   '/settings': typeof SettingsRoute
   '/shopping': typeof ShoppingRoute
   '/tasks': typeof TasksRoute
@@ -297,20 +439,32 @@ export interface FileRoutesById {
   '/api/public/bills': typeof ApiPublicBillsRoute
   '/api/public/bills-pay': typeof ApiPublicBillsPayRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
+  '/api/public/cooking': typeof ApiPublicCookingRoute
   '/api/public/documents': typeof ApiPublicDocumentsRoute
   '/api/public/documents-upload': typeof ApiPublicDocumentsUploadRoute
+  '/api/public/event-comments': typeof ApiPublicEventCommentsRoute
   '/api/public/events': typeof ApiPublicEventsRoute
   '/api/public/family-dates': typeof ApiPublicFamilyDatesRoute
   '/api/public/family-members': typeof ApiPublicFamilyMembersRoute
   '/api/public/goals': typeof ApiPublicGoalsRoute
   '/api/public/household': typeof ApiPublicHouseholdRoute
+  '/api/public/ingredients': typeof ApiPublicIngredientsRoute
   '/api/public/invites': typeof ApiPublicInvitesRoute
+  '/api/public/letter-open': typeof ApiPublicLetterOpenRoute
+  '/api/public/letters': typeof ApiPublicLettersRoute
+  '/api/public/lifestyle': typeof ApiPublicLifestyleRoute
+  '/api/public/meal-plan': typeof ApiPublicMealPlanRoute
+  '/api/public/media': typeof ApiPublicMediaRoute
   '/api/public/notes': typeof ApiPublicNotesRoute
+  '/api/public/notification-read': typeof ApiPublicNotificationReadRoute
   '/api/public/profile': typeof ApiPublicProfileRoute
+  '/api/public/recipes': typeof ApiPublicRecipesRoute
   '/api/public/recurring': typeof ApiPublicRecurringRoute
+  '/api/public/saved-links': typeof ApiPublicSavedLinksRoute
   '/api/public/shopping-clear': typeof ApiPublicShoppingClearRoute
   '/api/public/shopping-items': typeof ApiPublicShoppingItemsRoute
   '/api/public/shopping-lists': typeof ApiPublicShoppingListsRoute
+  '/api/public/shopping-sync': typeof ApiPublicShoppingSyncRoute
   '/api/public/tasks': typeof ApiPublicTasksRoute
   '/api/public/tasks-done': typeof ApiPublicTasksDoneRoute
   '/api/public/transactions': typeof ApiPublicTransactionsRoute
@@ -324,8 +478,13 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/documents'
     | '/family'
+    | '/kitchen'
+    | '/letters'
     | '/money'
+    | '/more'
+    | '/notifications'
     | '/reset-password'
+    | '/saved-links'
     | '/settings'
     | '/shopping'
     | '/tasks'
@@ -334,20 +493,32 @@ export interface FileRouteTypes {
     | '/api/public/bills'
     | '/api/public/bills-pay'
     | '/api/public/categories'
+    | '/api/public/cooking'
     | '/api/public/documents'
     | '/api/public/documents-upload'
+    | '/api/public/event-comments'
     | '/api/public/events'
     | '/api/public/family-dates'
     | '/api/public/family-members'
     | '/api/public/goals'
     | '/api/public/household'
+    | '/api/public/ingredients'
     | '/api/public/invites'
+    | '/api/public/letter-open'
+    | '/api/public/letters'
+    | '/api/public/lifestyle'
+    | '/api/public/meal-plan'
+    | '/api/public/media'
     | '/api/public/notes'
+    | '/api/public/notification-read'
     | '/api/public/profile'
+    | '/api/public/recipes'
     | '/api/public/recurring'
+    | '/api/public/saved-links'
     | '/api/public/shopping-clear'
     | '/api/public/shopping-items'
     | '/api/public/shopping-lists'
+    | '/api/public/shopping-sync'
     | '/api/public/tasks'
     | '/api/public/tasks-done'
     | '/api/public/transactions'
@@ -359,8 +530,13 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/documents'
     | '/family'
+    | '/kitchen'
+    | '/letters'
     | '/money'
+    | '/more'
+    | '/notifications'
     | '/reset-password'
+    | '/saved-links'
     | '/settings'
     | '/shopping'
     | '/tasks'
@@ -369,20 +545,32 @@ export interface FileRouteTypes {
     | '/api/public/bills'
     | '/api/public/bills-pay'
     | '/api/public/categories'
+    | '/api/public/cooking'
     | '/api/public/documents'
     | '/api/public/documents-upload'
+    | '/api/public/event-comments'
     | '/api/public/events'
     | '/api/public/family-dates'
     | '/api/public/family-members'
     | '/api/public/goals'
     | '/api/public/household'
+    | '/api/public/ingredients'
     | '/api/public/invites'
+    | '/api/public/letter-open'
+    | '/api/public/letters'
+    | '/api/public/lifestyle'
+    | '/api/public/meal-plan'
+    | '/api/public/media'
     | '/api/public/notes'
+    | '/api/public/notification-read'
     | '/api/public/profile'
+    | '/api/public/recipes'
     | '/api/public/recurring'
+    | '/api/public/saved-links'
     | '/api/public/shopping-clear'
     | '/api/public/shopping-items'
     | '/api/public/shopping-lists'
+    | '/api/public/shopping-sync'
     | '/api/public/tasks'
     | '/api/public/tasks-done'
     | '/api/public/transactions'
@@ -394,8 +582,13 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/documents'
     | '/family'
+    | '/kitchen'
+    | '/letters'
     | '/money'
+    | '/more'
+    | '/notifications'
     | '/reset-password'
+    | '/saved-links'
     | '/settings'
     | '/shopping'
     | '/tasks'
@@ -404,20 +597,32 @@ export interface FileRouteTypes {
     | '/api/public/bills'
     | '/api/public/bills-pay'
     | '/api/public/categories'
+    | '/api/public/cooking'
     | '/api/public/documents'
     | '/api/public/documents-upload'
+    | '/api/public/event-comments'
     | '/api/public/events'
     | '/api/public/family-dates'
     | '/api/public/family-members'
     | '/api/public/goals'
     | '/api/public/household'
+    | '/api/public/ingredients'
     | '/api/public/invites'
+    | '/api/public/letter-open'
+    | '/api/public/letters'
+    | '/api/public/lifestyle'
+    | '/api/public/meal-plan'
+    | '/api/public/media'
     | '/api/public/notes'
+    | '/api/public/notification-read'
     | '/api/public/profile'
+    | '/api/public/recipes'
     | '/api/public/recurring'
+    | '/api/public/saved-links'
     | '/api/public/shopping-clear'
     | '/api/public/shopping-items'
     | '/api/public/shopping-lists'
+    | '/api/public/shopping-sync'
     | '/api/public/tasks'
     | '/api/public/tasks-done'
     | '/api/public/transactions'
@@ -430,8 +635,13 @@ export interface RootRouteChildren {
   CalendarRoute: typeof CalendarRoute
   DocumentsRoute: typeof DocumentsRoute
   FamilyRoute: typeof FamilyRoute
+  KitchenRoute: typeof KitchenRoute
+  LettersRoute: typeof LettersRoute
   MoneyRoute: typeof MoneyRoute
+  MoreRoute: typeof MoreRoute
+  NotificationsRoute: typeof NotificationsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SavedLinksRoute: typeof SavedLinksRoute
   SettingsRoute: typeof SettingsRoute
   ShoppingRoute: typeof ShoppingRoute
   TasksRoute: typeof TasksRoute
@@ -440,20 +650,32 @@ export interface RootRouteChildren {
   ApiPublicBillsRoute: typeof ApiPublicBillsRoute
   ApiPublicBillsPayRoute: typeof ApiPublicBillsPayRoute
   ApiPublicCategoriesRoute: typeof ApiPublicCategoriesRoute
+  ApiPublicCookingRoute: typeof ApiPublicCookingRoute
   ApiPublicDocumentsRoute: typeof ApiPublicDocumentsRoute
   ApiPublicDocumentsUploadRoute: typeof ApiPublicDocumentsUploadRoute
+  ApiPublicEventCommentsRoute: typeof ApiPublicEventCommentsRoute
   ApiPublicEventsRoute: typeof ApiPublicEventsRoute
   ApiPublicFamilyDatesRoute: typeof ApiPublicFamilyDatesRoute
   ApiPublicFamilyMembersRoute: typeof ApiPublicFamilyMembersRoute
   ApiPublicGoalsRoute: typeof ApiPublicGoalsRoute
   ApiPublicHouseholdRoute: typeof ApiPublicHouseholdRoute
+  ApiPublicIngredientsRoute: typeof ApiPublicIngredientsRoute
   ApiPublicInvitesRoute: typeof ApiPublicInvitesRoute
+  ApiPublicLetterOpenRoute: typeof ApiPublicLetterOpenRoute
+  ApiPublicLettersRoute: typeof ApiPublicLettersRoute
+  ApiPublicLifestyleRoute: typeof ApiPublicLifestyleRoute
+  ApiPublicMealPlanRoute: typeof ApiPublicMealPlanRoute
+  ApiPublicMediaRoute: typeof ApiPublicMediaRoute
   ApiPublicNotesRoute: typeof ApiPublicNotesRoute
+  ApiPublicNotificationReadRoute: typeof ApiPublicNotificationReadRoute
   ApiPublicProfileRoute: typeof ApiPublicProfileRoute
+  ApiPublicRecipesRoute: typeof ApiPublicRecipesRoute
   ApiPublicRecurringRoute: typeof ApiPublicRecurringRoute
+  ApiPublicSavedLinksRoute: typeof ApiPublicSavedLinksRoute
   ApiPublicShoppingClearRoute: typeof ApiPublicShoppingClearRoute
   ApiPublicShoppingItemsRoute: typeof ApiPublicShoppingItemsRoute
   ApiPublicShoppingListsRoute: typeof ApiPublicShoppingListsRoute
+  ApiPublicShoppingSyncRoute: typeof ApiPublicShoppingSyncRoute
   ApiPublicTasksRoute: typeof ApiPublicTasksRoute
   ApiPublicTasksDoneRoute: typeof ApiPublicTasksDoneRoute
   ApiPublicTransactionsRoute: typeof ApiPublicTransactionsRoute
@@ -491,6 +713,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FamilyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kitchen': {
+      id: '/kitchen'
+      path: '/kitchen'
+      fullPath: '/kitchen'
+      preLoaderRoute: typeof KitchenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/letters': {
+      id: '/letters'
+      path: '/letters'
+      fullPath: '/letters'
+      preLoaderRoute: typeof LettersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/money': {
       id: '/money'
       path: '/money'
@@ -498,11 +734,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MoneyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/more': {
+      id: '/more'
+      path: '/more'
+      fullPath: '/more'
+      preLoaderRoute: typeof MoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saved-links': {
+      id: '/saved-links'
+      path: '/saved-links'
+      fullPath: '/saved-links'
+      preLoaderRoute: typeof SavedLinksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -561,6 +818,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCategoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/cooking': {
+      id: '/api/public/cooking'
+      path: '/api/public/cooking'
+      fullPath: '/api/public/cooking'
+      preLoaderRoute: typeof ApiPublicCookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/documents': {
       id: '/api/public/documents'
       path: '/api/public/documents'
@@ -573,6 +837,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/documents-upload'
       fullPath: '/api/public/documents-upload'
       preLoaderRoute: typeof ApiPublicDocumentsUploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/event-comments': {
+      id: '/api/public/event-comments'
+      path: '/api/public/event-comments'
+      fullPath: '/api/public/event-comments'
+      preLoaderRoute: typeof ApiPublicEventCommentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/events': {
@@ -610,11 +881,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHouseholdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/ingredients': {
+      id: '/api/public/ingredients'
+      path: '/api/public/ingredients'
+      fullPath: '/api/public/ingredients'
+      preLoaderRoute: typeof ApiPublicIngredientsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/invites': {
       id: '/api/public/invites'
       path: '/api/public/invites'
       fullPath: '/api/public/invites'
       preLoaderRoute: typeof ApiPublicInvitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/letter-open': {
+      id: '/api/public/letter-open'
+      path: '/api/public/letter-open'
+      fullPath: '/api/public/letter-open'
+      preLoaderRoute: typeof ApiPublicLetterOpenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/letters': {
+      id: '/api/public/letters'
+      path: '/api/public/letters'
+      fullPath: '/api/public/letters'
+      preLoaderRoute: typeof ApiPublicLettersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/lifestyle': {
+      id: '/api/public/lifestyle'
+      path: '/api/public/lifestyle'
+      fullPath: '/api/public/lifestyle'
+      preLoaderRoute: typeof ApiPublicLifestyleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/meal-plan': {
+      id: '/api/public/meal-plan'
+      path: '/api/public/meal-plan'
+      fullPath: '/api/public/meal-plan'
+      preLoaderRoute: typeof ApiPublicMealPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/media': {
+      id: '/api/public/media'
+      path: '/api/public/media'
+      fullPath: '/api/public/media'
+      preLoaderRoute: typeof ApiPublicMediaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/notes': {
@@ -624,6 +937,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicNotesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/notification-read': {
+      id: '/api/public/notification-read'
+      path: '/api/public/notification-read'
+      fullPath: '/api/public/notification-read'
+      preLoaderRoute: typeof ApiPublicNotificationReadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/profile': {
       id: '/api/public/profile'
       path: '/api/public/profile'
@@ -631,11 +951,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/recipes': {
+      id: '/api/public/recipes'
+      path: '/api/public/recipes'
+      fullPath: '/api/public/recipes'
+      preLoaderRoute: typeof ApiPublicRecipesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/recurring': {
       id: '/api/public/recurring'
       path: '/api/public/recurring'
       fullPath: '/api/public/recurring'
       preLoaderRoute: typeof ApiPublicRecurringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/saved-links': {
+      id: '/api/public/saved-links'
+      path: '/api/public/saved-links'
+      fullPath: '/api/public/saved-links'
+      preLoaderRoute: typeof ApiPublicSavedLinksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/shopping-clear': {
@@ -657,6 +991,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/shopping-lists'
       fullPath: '/api/public/shopping-lists'
       preLoaderRoute: typeof ApiPublicShoppingListsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/shopping-sync': {
+      id: '/api/public/shopping-sync'
+      path: '/api/public/shopping-sync'
+      fullPath: '/api/public/shopping-sync'
+      preLoaderRoute: typeof ApiPublicShoppingSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/tasks': {
@@ -702,8 +1043,13 @@ const rootRouteChildren: RootRouteChildren = {
   CalendarRoute: CalendarRoute,
   DocumentsRoute: DocumentsRoute,
   FamilyRoute: FamilyRoute,
+  KitchenRoute: KitchenRoute,
+  LettersRoute: LettersRoute,
   MoneyRoute: MoneyRoute,
+  MoreRoute: MoreRoute,
+  NotificationsRoute: NotificationsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SavedLinksRoute: SavedLinksRoute,
   SettingsRoute: SettingsRoute,
   ShoppingRoute: ShoppingRoute,
   TasksRoute: TasksRoute,
@@ -712,20 +1058,32 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicBillsRoute: ApiPublicBillsRoute,
   ApiPublicBillsPayRoute: ApiPublicBillsPayRoute,
   ApiPublicCategoriesRoute: ApiPublicCategoriesRoute,
+  ApiPublicCookingRoute: ApiPublicCookingRoute,
   ApiPublicDocumentsRoute: ApiPublicDocumentsRoute,
   ApiPublicDocumentsUploadRoute: ApiPublicDocumentsUploadRoute,
+  ApiPublicEventCommentsRoute: ApiPublicEventCommentsRoute,
   ApiPublicEventsRoute: ApiPublicEventsRoute,
   ApiPublicFamilyDatesRoute: ApiPublicFamilyDatesRoute,
   ApiPublicFamilyMembersRoute: ApiPublicFamilyMembersRoute,
   ApiPublicGoalsRoute: ApiPublicGoalsRoute,
   ApiPublicHouseholdRoute: ApiPublicHouseholdRoute,
+  ApiPublicIngredientsRoute: ApiPublicIngredientsRoute,
   ApiPublicInvitesRoute: ApiPublicInvitesRoute,
+  ApiPublicLetterOpenRoute: ApiPublicLetterOpenRoute,
+  ApiPublicLettersRoute: ApiPublicLettersRoute,
+  ApiPublicLifestyleRoute: ApiPublicLifestyleRoute,
+  ApiPublicMealPlanRoute: ApiPublicMealPlanRoute,
+  ApiPublicMediaRoute: ApiPublicMediaRoute,
   ApiPublicNotesRoute: ApiPublicNotesRoute,
+  ApiPublicNotificationReadRoute: ApiPublicNotificationReadRoute,
   ApiPublicProfileRoute: ApiPublicProfileRoute,
+  ApiPublicRecipesRoute: ApiPublicRecipesRoute,
   ApiPublicRecurringRoute: ApiPublicRecurringRoute,
+  ApiPublicSavedLinksRoute: ApiPublicSavedLinksRoute,
   ApiPublicShoppingClearRoute: ApiPublicShoppingClearRoute,
   ApiPublicShoppingItemsRoute: ApiPublicShoppingItemsRoute,
   ApiPublicShoppingListsRoute: ApiPublicShoppingListsRoute,
+  ApiPublicShoppingSyncRoute: ApiPublicShoppingSyncRoute,
   ApiPublicTasksRoute: ApiPublicTasksRoute,
   ApiPublicTasksDoneRoute: ApiPublicTasksDoneRoute,
   ApiPublicTransactionsRoute: ApiPublicTransactionsRoute,

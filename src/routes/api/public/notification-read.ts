@@ -1,0 +1,2 @@
+import {createFileRoute} from '@tanstack/react-router';import {apiHandlers,apiPatch} from '@/lib/api-route';import {ById,Ok} from '@/lib/api-schemas/ourhome';
+export const Route=createFileRoute('/api/public/notification-read')({server:{handlers:apiHandlers(apiPatch({name:'readNotification',input:ById,output:Ok,handler:async({input,supabase})=>{const {error}=await supabase.from('notifications').update({read_at:new Date().toISOString()}).eq('id',input.id);if(error)throw error;return {ok:true as const};}}))}});

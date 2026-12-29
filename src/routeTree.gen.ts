@@ -10,33 +10,338 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicAccountsRouteImport } from './routes/api/public/accounts'
+import { Route as ApiPublicBillsRouteImport } from './routes/api/public/bills'
+import { Route as ApiPublicBillsPayRouteImport } from './routes/api/public/bills-pay'
+import { Route as ApiPublicCategoriesRouteImport } from './routes/api/public/categories'
+import { Route as ApiPublicDocumentsRouteImport } from './routes/api/public/documents'
+import { Route as ApiPublicDocumentsUploadRouteImport } from './routes/api/public/documents-upload'
+import { Route as ApiPublicEventsRouteImport } from './routes/api/public/events'
+import { Route as ApiPublicFamilyDatesRouteImport } from './routes/api/public/family-dates'
+import { Route as ApiPublicFamilyMembersRouteImport } from './routes/api/public/family-members'
+import { Route as ApiPublicGoalsRouteImport } from './routes/api/public/goals'
+import { Route as ApiPublicHouseholdRouteImport } from './routes/api/public/household'
+import { Route as ApiPublicInvitesRouteImport } from './routes/api/public/invites'
+import { Route as ApiPublicNotesRouteImport } from './routes/api/public/notes'
+import { Route as ApiPublicProfileRouteImport } from './routes/api/public/profile'
+import { Route as ApiPublicRecurringRouteImport } from './routes/api/public/recurring'
+import { Route as ApiPublicShoppingClearRouteImport } from './routes/api/public/shopping-clear'
+import { Route as ApiPublicShoppingItemsRouteImport } from './routes/api/public/shopping-items'
+import { Route as ApiPublicShoppingListsRouteImport } from './routes/api/public/shopping-lists'
+import { Route as ApiPublicTasksRouteImport } from './routes/api/public/tasks'
+import { Route as ApiPublicTasksDoneRouteImport } from './routes/api/public/tasks-done'
+import { Route as ApiPublicTransactionsRouteImport } from './routes/api/public/transactions'
+import { Route as ApiPublicTransactionsListRouteImport } from './routes/api/public/transactions-list'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAccountsRoute = ApiPublicAccountsRouteImport.update({
+  id: '/api/public/accounts',
+  path: '/api/public/accounts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBillsRoute = ApiPublicBillsRouteImport.update({
+  id: '/api/public/bills',
+  path: '/api/public/bills',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBillsPayRoute = ApiPublicBillsPayRouteImport.update({
+  id: '/api/public/bills-pay',
+  path: '/api/public/bills-pay',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCategoriesRoute = ApiPublicCategoriesRouteImport.update({
+  id: '/api/public/categories',
+  path: '/api/public/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDocumentsRoute = ApiPublicDocumentsRouteImport.update({
+  id: '/api/public/documents',
+  path: '/api/public/documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDocumentsUploadRoute =
+  ApiPublicDocumentsUploadRouteImport.update({
+    id: '/api/public/documents-upload',
+    path: '/api/public/documents-upload',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicEventsRoute = ApiPublicEventsRouteImport.update({
+  id: '/api/public/events',
+  path: '/api/public/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicFamilyDatesRoute = ApiPublicFamilyDatesRouteImport.update({
+  id: '/api/public/family-dates',
+  path: '/api/public/family-dates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicFamilyMembersRoute = ApiPublicFamilyMembersRouteImport.update({
+  id: '/api/public/family-members',
+  path: '/api/public/family-members',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicGoalsRoute = ApiPublicGoalsRouteImport.update({
+  id: '/api/public/goals',
+  path: '/api/public/goals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHouseholdRoute = ApiPublicHouseholdRouteImport.update({
+  id: '/api/public/household',
+  path: '/api/public/household',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicInvitesRoute = ApiPublicInvitesRouteImport.update({
+  id: '/api/public/invites',
+  path: '/api/public/invites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicNotesRoute = ApiPublicNotesRouteImport.update({
+  id: '/api/public/notes',
+  path: '/api/public/notes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicProfileRoute = ApiPublicProfileRouteImport.update({
+  id: '/api/public/profile',
+  path: '/api/public/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicRecurringRoute = ApiPublicRecurringRouteImport.update({
+  id: '/api/public/recurring',
+  path: '/api/public/recurring',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicShoppingClearRoute = ApiPublicShoppingClearRouteImport.update({
+  id: '/api/public/shopping-clear',
+  path: '/api/public/shopping-clear',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicShoppingItemsRoute = ApiPublicShoppingItemsRouteImport.update({
+  id: '/api/public/shopping-items',
+  path: '/api/public/shopping-items',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicShoppingListsRoute = ApiPublicShoppingListsRouteImport.update({
+  id: '/api/public/shopping-lists',
+  path: '/api/public/shopping-lists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTasksRoute = ApiPublicTasksRouteImport.update({
+  id: '/api/public/tasks',
+  path: '/api/public/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTasksDoneRoute = ApiPublicTasksDoneRouteImport.update({
+  id: '/api/public/tasks-done',
+  path: '/api/public/tasks-done',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTransactionsRoute = ApiPublicTransactionsRouteImport.update({
+  id: '/api/public/transactions',
+  path: '/api/public/transactions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTransactionsListRoute =
+  ApiPublicTransactionsListRouteImport.update({
+    id: '/api/public/transactions-list',
+    path: '/api/public/transactions-list',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/accounts': typeof ApiPublicAccountsRoute
+  '/api/public/bills': typeof ApiPublicBillsRoute
+  '/api/public/bills-pay': typeof ApiPublicBillsPayRoute
+  '/api/public/categories': typeof ApiPublicCategoriesRoute
+  '/api/public/documents': typeof ApiPublicDocumentsRoute
+  '/api/public/documents-upload': typeof ApiPublicDocumentsUploadRoute
+  '/api/public/events': typeof ApiPublicEventsRoute
+  '/api/public/family-dates': typeof ApiPublicFamilyDatesRoute
+  '/api/public/family-members': typeof ApiPublicFamilyMembersRoute
+  '/api/public/goals': typeof ApiPublicGoalsRoute
+  '/api/public/household': typeof ApiPublicHouseholdRoute
+  '/api/public/invites': typeof ApiPublicInvitesRoute
+  '/api/public/notes': typeof ApiPublicNotesRoute
+  '/api/public/profile': typeof ApiPublicProfileRoute
+  '/api/public/recurring': typeof ApiPublicRecurringRoute
+  '/api/public/shopping-clear': typeof ApiPublicShoppingClearRoute
+  '/api/public/shopping-items': typeof ApiPublicShoppingItemsRoute
+  '/api/public/shopping-lists': typeof ApiPublicShoppingListsRoute
+  '/api/public/tasks': typeof ApiPublicTasksRoute
+  '/api/public/tasks-done': typeof ApiPublicTasksDoneRoute
+  '/api/public/transactions': typeof ApiPublicTransactionsRoute
+  '/api/public/transactions-list': typeof ApiPublicTransactionsListRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/accounts': typeof ApiPublicAccountsRoute
+  '/api/public/bills': typeof ApiPublicBillsRoute
+  '/api/public/bills-pay': typeof ApiPublicBillsPayRoute
+  '/api/public/categories': typeof ApiPublicCategoriesRoute
+  '/api/public/documents': typeof ApiPublicDocumentsRoute
+  '/api/public/documents-upload': typeof ApiPublicDocumentsUploadRoute
+  '/api/public/events': typeof ApiPublicEventsRoute
+  '/api/public/family-dates': typeof ApiPublicFamilyDatesRoute
+  '/api/public/family-members': typeof ApiPublicFamilyMembersRoute
+  '/api/public/goals': typeof ApiPublicGoalsRoute
+  '/api/public/household': typeof ApiPublicHouseholdRoute
+  '/api/public/invites': typeof ApiPublicInvitesRoute
+  '/api/public/notes': typeof ApiPublicNotesRoute
+  '/api/public/profile': typeof ApiPublicProfileRoute
+  '/api/public/recurring': typeof ApiPublicRecurringRoute
+  '/api/public/shopping-clear': typeof ApiPublicShoppingClearRoute
+  '/api/public/shopping-items': typeof ApiPublicShoppingItemsRoute
+  '/api/public/shopping-lists': typeof ApiPublicShoppingListsRoute
+  '/api/public/tasks': typeof ApiPublicTasksRoute
+  '/api/public/tasks-done': typeof ApiPublicTasksDoneRoute
+  '/api/public/transactions': typeof ApiPublicTransactionsRoute
+  '/api/public/transactions-list': typeof ApiPublicTransactionsListRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/accounts': typeof ApiPublicAccountsRoute
+  '/api/public/bills': typeof ApiPublicBillsRoute
+  '/api/public/bills-pay': typeof ApiPublicBillsPayRoute
+  '/api/public/categories': typeof ApiPublicCategoriesRoute
+  '/api/public/documents': typeof ApiPublicDocumentsRoute
+  '/api/public/documents-upload': typeof ApiPublicDocumentsUploadRoute
+  '/api/public/events': typeof ApiPublicEventsRoute
+  '/api/public/family-dates': typeof ApiPublicFamilyDatesRoute
+  '/api/public/family-members': typeof ApiPublicFamilyMembersRoute
+  '/api/public/goals': typeof ApiPublicGoalsRoute
+  '/api/public/household': typeof ApiPublicHouseholdRoute
+  '/api/public/invites': typeof ApiPublicInvitesRoute
+  '/api/public/notes': typeof ApiPublicNotesRoute
+  '/api/public/profile': typeof ApiPublicProfileRoute
+  '/api/public/recurring': typeof ApiPublicRecurringRoute
+  '/api/public/shopping-clear': typeof ApiPublicShoppingClearRoute
+  '/api/public/shopping-items': typeof ApiPublicShoppingItemsRoute
+  '/api/public/shopping-lists': typeof ApiPublicShoppingListsRoute
+  '/api/public/tasks': typeof ApiPublicTasksRoute
+  '/api/public/tasks-done': typeof ApiPublicTasksDoneRoute
+  '/api/public/transactions': typeof ApiPublicTransactionsRoute
+  '/api/public/transactions-list': typeof ApiPublicTransactionsListRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/public/accounts'
+    | '/api/public/bills'
+    | '/api/public/bills-pay'
+    | '/api/public/categories'
+    | '/api/public/documents'
+    | '/api/public/documents-upload'
+    | '/api/public/events'
+    | '/api/public/family-dates'
+    | '/api/public/family-members'
+    | '/api/public/goals'
+    | '/api/public/household'
+    | '/api/public/invites'
+    | '/api/public/notes'
+    | '/api/public/profile'
+    | '/api/public/recurring'
+    | '/api/public/shopping-clear'
+    | '/api/public/shopping-items'
+    | '/api/public/shopping-lists'
+    | '/api/public/tasks'
+    | '/api/public/tasks-done'
+    | '/api/public/transactions'
+    | '/api/public/transactions-list'
+    | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/api/public/accounts'
+    | '/api/public/bills'
+    | '/api/public/bills-pay'
+    | '/api/public/categories'
+    | '/api/public/documents'
+    | '/api/public/documents-upload'
+    | '/api/public/events'
+    | '/api/public/family-dates'
+    | '/api/public/family-members'
+    | '/api/public/goals'
+    | '/api/public/household'
+    | '/api/public/invites'
+    | '/api/public/notes'
+    | '/api/public/profile'
+    | '/api/public/recurring'
+    | '/api/public/shopping-clear'
+    | '/api/public/shopping-items'
+    | '/api/public/shopping-lists'
+    | '/api/public/tasks'
+    | '/api/public/tasks-done'
+    | '/api/public/transactions'
+    | '/api/public/transactions-list'
+    | '/api/public/version'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/public/accounts'
+    | '/api/public/bills'
+    | '/api/public/bills-pay'
+    | '/api/public/categories'
+    | '/api/public/documents'
+    | '/api/public/documents-upload'
+    | '/api/public/events'
+    | '/api/public/family-dates'
+    | '/api/public/family-members'
+    | '/api/public/goals'
+    | '/api/public/household'
+    | '/api/public/invites'
+    | '/api/public/notes'
+    | '/api/public/profile'
+    | '/api/public/recurring'
+    | '/api/public/shopping-clear'
+    | '/api/public/shopping-items'
+    | '/api/public/shopping-lists'
+    | '/api/public/tasks'
+    | '/api/public/tasks-done'
+    | '/api/public/transactions'
+    | '/api/public/transactions-list'
+    | '/api/public/version'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicAccountsRoute: typeof ApiPublicAccountsRoute
+  ApiPublicBillsRoute: typeof ApiPublicBillsRoute
+  ApiPublicBillsPayRoute: typeof ApiPublicBillsPayRoute
+  ApiPublicCategoriesRoute: typeof ApiPublicCategoriesRoute
+  ApiPublicDocumentsRoute: typeof ApiPublicDocumentsRoute
+  ApiPublicDocumentsUploadRoute: typeof ApiPublicDocumentsUploadRoute
+  ApiPublicEventsRoute: typeof ApiPublicEventsRoute
+  ApiPublicFamilyDatesRoute: typeof ApiPublicFamilyDatesRoute
+  ApiPublicFamilyMembersRoute: typeof ApiPublicFamilyMembersRoute
+  ApiPublicGoalsRoute: typeof ApiPublicGoalsRoute
+  ApiPublicHouseholdRoute: typeof ApiPublicHouseholdRoute
+  ApiPublicInvitesRoute: typeof ApiPublicInvitesRoute
+  ApiPublicNotesRoute: typeof ApiPublicNotesRoute
+  ApiPublicProfileRoute: typeof ApiPublicProfileRoute
+  ApiPublicRecurringRoute: typeof ApiPublicRecurringRoute
+  ApiPublicShoppingClearRoute: typeof ApiPublicShoppingClearRoute
+  ApiPublicShoppingItemsRoute: typeof ApiPublicShoppingItemsRoute
+  ApiPublicShoppingListsRoute: typeof ApiPublicShoppingListsRoute
+  ApiPublicTasksRoute: typeof ApiPublicTasksRoute
+  ApiPublicTasksDoneRoute: typeof ApiPublicTasksDoneRoute
+  ApiPublicTransactionsRoute: typeof ApiPublicTransactionsRoute
+  ApiPublicTransactionsListRoute: typeof ApiPublicTransactionsListRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +353,195 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/accounts': {
+      id: '/api/public/accounts'
+      path: '/api/public/accounts'
+      fullPath: '/api/public/accounts'
+      preLoaderRoute: typeof ApiPublicAccountsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bills': {
+      id: '/api/public/bills'
+      path: '/api/public/bills'
+      fullPath: '/api/public/bills'
+      preLoaderRoute: typeof ApiPublicBillsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bills-pay': {
+      id: '/api/public/bills-pay'
+      path: '/api/public/bills-pay'
+      fullPath: '/api/public/bills-pay'
+      preLoaderRoute: typeof ApiPublicBillsPayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/categories': {
+      id: '/api/public/categories'
+      path: '/api/public/categories'
+      fullPath: '/api/public/categories'
+      preLoaderRoute: typeof ApiPublicCategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/documents': {
+      id: '/api/public/documents'
+      path: '/api/public/documents'
+      fullPath: '/api/public/documents'
+      preLoaderRoute: typeof ApiPublicDocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/documents-upload': {
+      id: '/api/public/documents-upload'
+      path: '/api/public/documents-upload'
+      fullPath: '/api/public/documents-upload'
+      preLoaderRoute: typeof ApiPublicDocumentsUploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/events': {
+      id: '/api/public/events'
+      path: '/api/public/events'
+      fullPath: '/api/public/events'
+      preLoaderRoute: typeof ApiPublicEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/family-dates': {
+      id: '/api/public/family-dates'
+      path: '/api/public/family-dates'
+      fullPath: '/api/public/family-dates'
+      preLoaderRoute: typeof ApiPublicFamilyDatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/family-members': {
+      id: '/api/public/family-members'
+      path: '/api/public/family-members'
+      fullPath: '/api/public/family-members'
+      preLoaderRoute: typeof ApiPublicFamilyMembersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/goals': {
+      id: '/api/public/goals'
+      path: '/api/public/goals'
+      fullPath: '/api/public/goals'
+      preLoaderRoute: typeof ApiPublicGoalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/household': {
+      id: '/api/public/household'
+      path: '/api/public/household'
+      fullPath: '/api/public/household'
+      preLoaderRoute: typeof ApiPublicHouseholdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/invites': {
+      id: '/api/public/invites'
+      path: '/api/public/invites'
+      fullPath: '/api/public/invites'
+      preLoaderRoute: typeof ApiPublicInvitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/notes': {
+      id: '/api/public/notes'
+      path: '/api/public/notes'
+      fullPath: '/api/public/notes'
+      preLoaderRoute: typeof ApiPublicNotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/profile': {
+      id: '/api/public/profile'
+      path: '/api/public/profile'
+      fullPath: '/api/public/profile'
+      preLoaderRoute: typeof ApiPublicProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/recurring': {
+      id: '/api/public/recurring'
+      path: '/api/public/recurring'
+      fullPath: '/api/public/recurring'
+      preLoaderRoute: typeof ApiPublicRecurringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/shopping-clear': {
+      id: '/api/public/shopping-clear'
+      path: '/api/public/shopping-clear'
+      fullPath: '/api/public/shopping-clear'
+      preLoaderRoute: typeof ApiPublicShoppingClearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/shopping-items': {
+      id: '/api/public/shopping-items'
+      path: '/api/public/shopping-items'
+      fullPath: '/api/public/shopping-items'
+      preLoaderRoute: typeof ApiPublicShoppingItemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/shopping-lists': {
+      id: '/api/public/shopping-lists'
+      path: '/api/public/shopping-lists'
+      fullPath: '/api/public/shopping-lists'
+      preLoaderRoute: typeof ApiPublicShoppingListsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/tasks': {
+      id: '/api/public/tasks'
+      path: '/api/public/tasks'
+      fullPath: '/api/public/tasks'
+      preLoaderRoute: typeof ApiPublicTasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/tasks-done': {
+      id: '/api/public/tasks-done'
+      path: '/api/public/tasks-done'
+      fullPath: '/api/public/tasks-done'
+      preLoaderRoute: typeof ApiPublicTasksDoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/transactions': {
+      id: '/api/public/transactions'
+      path: '/api/public/transactions'
+      fullPath: '/api/public/transactions'
+      preLoaderRoute: typeof ApiPublicTransactionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/transactions-list': {
+      id: '/api/public/transactions-list'
+      path: '/api/public/transactions-list'
+      fullPath: '/api/public/transactions-list'
+      preLoaderRoute: typeof ApiPublicTransactionsListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicAccountsRoute: ApiPublicAccountsRoute,
+  ApiPublicBillsRoute: ApiPublicBillsRoute,
+  ApiPublicBillsPayRoute: ApiPublicBillsPayRoute,
+  ApiPublicCategoriesRoute: ApiPublicCategoriesRoute,
+  ApiPublicDocumentsRoute: ApiPublicDocumentsRoute,
+  ApiPublicDocumentsUploadRoute: ApiPublicDocumentsUploadRoute,
+  ApiPublicEventsRoute: ApiPublicEventsRoute,
+  ApiPublicFamilyDatesRoute: ApiPublicFamilyDatesRoute,
+  ApiPublicFamilyMembersRoute: ApiPublicFamilyMembersRoute,
+  ApiPublicGoalsRoute: ApiPublicGoalsRoute,
+  ApiPublicHouseholdRoute: ApiPublicHouseholdRoute,
+  ApiPublicInvitesRoute: ApiPublicInvitesRoute,
+  ApiPublicNotesRoute: ApiPublicNotesRoute,
+  ApiPublicProfileRoute: ApiPublicProfileRoute,
+  ApiPublicRecurringRoute: ApiPublicRecurringRoute,
+  ApiPublicShoppingClearRoute: ApiPublicShoppingClearRoute,
+  ApiPublicShoppingItemsRoute: ApiPublicShoppingItemsRoute,
+  ApiPublicShoppingListsRoute: ApiPublicShoppingListsRoute,
+  ApiPublicTasksRoute: ApiPublicTasksRoute,
+  ApiPublicTasksDoneRoute: ApiPublicTasksDoneRoute,
+  ApiPublicTransactionsRoute: ApiPublicTransactionsRoute,
+  ApiPublicTransactionsListRoute: ApiPublicTransactionsListRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

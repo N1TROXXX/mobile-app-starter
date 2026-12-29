@@ -13,38 +13,43 @@ export const hairline = StyleSheet.hairlineWidth;
 // Hex mirror of the RGB channels in global.css — change a token in both places.
 export const palette = {
   light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
-    card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
+    background: "#f6f2ea",
+    foreground: "#26302b",
+    card: "#fdfbf6",
+    cardForeground: "#26302b",
+    primary: "#2f5d43",
     primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
-    destructive: "#d70015",
+    secondary: "#eae5d8",
+    secondaryForeground: "#26302b",
+    muted: "#eae5d8",
+    mutedForeground: "#5b645d",
+    destructive: "#a8362b",
     destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
+    border: "#e0d9cb",
+    input: "#ede8dc",
   },
   dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
-    secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
-    muted: "#2c2c2e",
-    mutedForeground: "#98989d",
-    destructive: "#ff453a",
-    destructiveForeground: "#000000",
-    border: "#38383a",
-    input: "#2c2c2e",
+    background: "#131915",
+    foreground: "#eef0ea",
+    card: "#1c241f",
+    cardForeground: "#eef0ea",
+    primary: "#8fc3a2",
+    primaryForeground: "#0f1f17",
+    secondary: "#262f29",
+    secondaryForeground: "#eef0ea",
+    muted: "#262f29",
+    mutedForeground: "#a4aea6",
+    destructive: "#ec8a7e",
+    destructiveForeground: "#1f0c09",
+    border: "#2d3731",
+    input: "#262f29",
   },
 } as const;
+
+// Sage for quiet data fills, and the hues events and categories are told apart by (one lightness, one chroma).
+export const sage = { light: "#8fa68e", dark: "#6f8a72" } as const;
+export const display = "Fraunces_500Medium";
+export const displayBold = "Fraunces_600SemiBold";
 
 export type ColorScheme = keyof typeof palette;
 export type ThemeColors = (typeof palette)[ColorScheme];

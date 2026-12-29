@@ -19,6 +19,13 @@ import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
+import { Fraunces_500Medium, Fraunces_600SemiBold, useFonts } from "@expo-google-fonts/fraunces";
+import { View } from "react-native";
+import { Empty, Skeleton } from "../components/app";
+import { AuthScreen } from "../components/auth-screen";
+import { LovableApiGate } from "../components/lovable-api-gate";
+import { StoreProvider, useStore } from "../lib/store";
+import { useThemeColors } from "../lib/theme";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
 declare const document: {
@@ -54,9 +61,44 @@ export const unstable_settings = {
   },
 };
 
+// Nothing of the household is drawn until someone has signed in and their data has arrived.
+function Household() {
+  const { session, authLoading, status, snap, t, refresh } = useStore();
+  const c = useThemeColors();
+  if (authLoading) return <View style={{ flex: 1, backgroundColor: c.background }} />;
+  if (!session) return <AuthScreen />;
+  if (!snap) {
+    return (
+      <View style={{ flex: 1, backgroundColor: c.background, justifyContent: "center" }}>
+        {status === "loading" ? (
+          <Skeleton />
+        ) : status === "offline" ? (
+          <Empty icon="wifi" title={t("backendOff")} />
+        ) : (
+          <Empty icon="wifi" title={t("loadFailed")} action={t("retry")} onAction={() => void refresh()} />
+        )}
+      </View>
+    );
+  }
+  const pushed = { headerShown: true, headerBackTitle: t("home"), headerShadowVisible: false, headerTintColor: c.primary, headerTitleStyle: { color: c.foreground }, headerStyle: { backgroundColor: c.background } };
+  return (
+    <Stack screenOptions={{ headerShown: false, ...platformStackOptions, contentStyle: { backgroundColor: c.background } }}>
+      <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="family" options={{ ...pushed, title: t("family") }} />
+      <Stack.Screen name="documents" options={{ ...pushed, title: t("documents") }} />
+      <Stack.Screen name="settings" options={{ ...pushed, title: t("settings") }} />
+      <Stack.Screen name="money/reports" options={{ ...pushed, title: t("reports"), headerBackTitle: t("money") }} />
+      <Stack.Screen name="money/plan" options={{ ...pushed, title: t("repeating"), headerBackTitle: t("money") }} />
+      <Stack.Screen name="money/categories" options={{ ...pushed, title: t("categories"), headerBackTitle: t("money") }} />
+      <Stack.Screen name="money/import" options={{ ...pushed, title: t("importCsv"), headerBackTitle: t("money") }} />
+    </Stack>
+  );
+}
+
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const [fontsLoaded] = useFonts({ Fraunces_500Medium, Fraunces_600SemiBold });
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -71,7 +113,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady) return null;
+  if (!entranceReady || !fontsLoaded) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
@@ -86,12 +128,11 @@ export default function RootLayout() {
                 <OSBridge />
                 <StatusBar style="auto" />
                 <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
+                  <StoreProvider>
+                    <LovableApiGate>
+                      <Household />
+                    </LovableApiGate>
+                  </StoreProvider>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>
